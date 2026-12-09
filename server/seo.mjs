@@ -61,7 +61,7 @@ export async function renderPage(db, path = "/") {
   }
   const base = process.env.PUBLIC_URL || "http://localhost:3000";
   const url = new URL(route, base).href;
-  const extra = `<meta property="og:title" content="${escape(title)}"><meta property="og:description" content="${escape(description)}"><meta property="og:type" content="website"><meta property="og:url" content="${escape(url)}"><meta property="og:image" content="${escape(new URL(image, base).href)}"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="${escape(url)}">${["/account", "/admin", "/checkout", "/track", "/cart"].some((p) => route.startsWith(p)) ? '<meta name="robots" content="noindex,nofollow">' : ""}${structured}`;
+  const extra = `<meta property="og:title" content="${escape(title)}"><meta property="og:description" content="${escape(description)}"><meta property="og:type" content="website"><meta property="og:url" content="${escape(url)}"><meta property="og:image" content="${escape(new URL(image, base).href)}"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="${escape(url)}">${["/account", "/admin", "/developer", "/checkout", "/track", "/cart"].some((p) => route.startsWith(p)) ? '<meta name="robots" content="noindex,nofollow">' : ""}${structured}`;
   return template
     .replace(/<title>[^<]*<\/title>/, `<title>${escape(title)}</title>`)
     .replace(

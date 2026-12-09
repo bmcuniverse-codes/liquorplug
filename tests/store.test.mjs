@@ -851,7 +851,7 @@ test('stock minimum requires manager access and creates audited inventory moveme
  await db.query('UPDATE products SET stock=8 WHERE id=?',[p.id]);await migrate(db);assert.equal((await db.one('SELECT stock FROM products WHERE id=?',[p.id])).stock,8);
 });
 test('private configuration status never exposes credentials or customer data',async()=>{
- assert.equal((await guest.get('/api/admin/system')).status,403);assert.equal((await staff.get('/api/admin/system')).status,403);
+ assert.equal((await guest.get('/api/admin/system')).status,403);assert.deepEqual((await staff.get('/api/admin/system')).body,{running:true});
  const r=await owner.get('/api/admin/system');assert.equal(r.status,200);assert.equal(r.body.schemaReady,true);assert.ok(['SQLite','PostgreSQL'].includes(r.body.database));for(const key of Object.keys(r.body))assert.ok(!/password|secret|token/i.test(key));
 });
 
@@ -866,4 +866,44 @@ test('an existing store upgrade preserves merchant edits and performs the openin
  assert.equal(migrated.tagline,'Keep my branding');assert.equal(migrated.banners.home.at(-1).image,'/own-campaign.jpg');assert.equal(migrated.sections[0].title,'Keep my picks');assert.ok(migrated.footerBanners.portrait.image);
  assert.equal((await db.one('SELECT stock FROM products WHERE id=?',[p.id])).stock,10);assert.equal((await db.one('SELECT image FROM products WHERE id=?',[p.id])).image,'/my-own-product.jpg');
  await db.query('UPDATE products SET stock=7 WHERE id=?',[p.id]);await migrate(db);assert.equal((await db.one('SELECT stock FROM products WHERE id=?',[p.id])).stock,7);
+});
+test('developer creates a store owner with separate permissions and a private activity trail',async()=>{
+ const dev=(await db.one("SELECT * FROM users WHERE email='owner@example.test'"));
+ assert.equal(dev.role,'developer');
+ assert.equal((await post(owner,'/admin/team',csrfOwner,{role:'owner',email:'merchant@example.test',name:'Store Owner',password})).status,200);
+ const merchant=request.agent(app),csrf=await session(merchant,'merchant@example.test');
+ for(const path of ['content','import','export/orders','notifications','email-status','control'])
+   assert.equal((await merchant.get('/api/admin/'+path)).status,403,path);
+ assert.deepEqual((await merchant.get('/api/admin/system')).body,{running:true});
+ for(const path of ['customers','team','stock','audit'])assert.ok(!(await merchant.get('/api/admin/'+path)).text.includes(dev.email),path);
+ assert.equal((await post(merchant,'/admin/team',csrf,{role:'owner',email:'not-owner@example.test',name:'Not Owner',password})).status,400);
+ assert.equal((await post(merchant,'/admin/control/reset-sales',csrf,{confirm:'RESET SALES',count:0})).status,403);
+ const modules=(await owner.get('/api/admin/control')).body.modules;
+ await owner.put('/api/admin/control').set('x-csrf-token',csrfOwner).send({modules:['system']});
+ for(const path of ['products','summary','orders','team','stock','audit']) assert.equal((await merchant.get('/api/admin/'+path)).status,403,path);
+ await owner.put('/api/admin/control').set('x-csrf-token',csrfOwner).send({modules});
+});
+test('category and quantity coupons use eligible units and only discount their subtotal',async()=>{
+ const a=await product(),b=await product({category:'Wine'}),z=await zone();
+ assert.equal((await post(owner,'/admin/coupons',csrfOwner,{code:'CLUB25',type:'percent',value:25,min_qty:2,category:'Whiskey',minimum:0,max_uses:99,starts_at:null,expires_at:null,enabled:1})).status,200);
+ const q={zoneId:z,pricing:'retail',coupon:'CLUB25',items:[{id:a.id,qty:1},{id:b.id,qty:2}]};
+ assert.equal((await post(guest,'/orders/quote',csrfGuest,q)).status,400);q.items[0].qty=2;
+ const priced=(await post(guest,'/orders/quote',csrfGuest,q)).body;
+ assert.equal(priced.discount,a.price*2*.25);assert.equal(priced.total,4*a.price-priced.discount+200000);
+});
+test('prior guest orders need matching private proof; sales reset preserves history and catalogue',async()=>{
+ const p=await product(),z=await zone(),b=body(p,z,{email:'customer@example.test'}),placed=(await post(guest,'/orders',csrfGuest,b)).body;
+ const path='/api/account/orders',claim=t=>post(customer,'/account/link-device',csrfCustomer,{claims:[{ref:placed.ref,token:t}]});
+ await claim(token());assert.ok(!(await customer.get(path)).body.some(o=>o.ref===placed.ref));
+ await claim(placed.token);assert.ok((await customer.get(path)).body.some(o=>o.ref===placed.ref));
+ const key=token(),uid=(await db.one("SELECT id FROM users WHERE email='customer@example.test'")).id;
+ await db.query('INSERT INTO order_claims(token_hash,user_id,expires_at,cutoff) VALUES(?,?,?,?)',[hash(key),uid,Date.now()+3600000,Date.now()]);
+ assert.equal((await post(customer,'/account/confirm-link',csrfCustomer,{token:key})).status,200);
+ assert.equal((await post(customer,'/account/confirm-link',csrfCustomer,{token:key})).status,400);
+ const c=(await owner.get('/api/admin/control')).body.active,stock=(await db.one('SELECT stock FROM products WHERE id=?',[p.id])).stock;
+ assert.equal((await post(owner,'/admin/control/reset-sales',csrfOwner,{confirm:'RESET SALES',count:c+1})).status,409);
+ assert.equal((await post(owner,'/admin/control/reset-sales',csrfOwner,{confirm:'RESET SALES',count:c})).body.archived,c);
+ assert.equal((await owner.get('/api/admin/summary')).body.orders,0);assert.deepEqual((await customer.get(path)).body,[]);
+ assert.equal((await db.one('SELECT sales_archived FROM orders WHERE ref=?',[placed.ref])).sales_archived,1);
+ assert.equal((await db.one('SELECT stock FROM products WHERE id=?',[p.id])).stock,stock);
 });

@@ -1,3 +1,5 @@
+import {guard,workspaceRoutes,storePolicy} from './workspaces.mjs';
+import {available} from '../shared/workspaces.mjs';
 import { normalizeSettings } from "./content.mjs";
 import { minimumStock } from "./upgrade.mjs";
 import { publicOrigin, storageOptions } from "./config.mjs";
@@ -65,6 +67,7 @@ const productSchema = z.object({
   visible: z.number().int().min(0).max(1),
   featured: z.number().int().min(0).max(1),
 });
+const quoteSchema=checkoutSchema.pick({items:true,pricing:true,zoneId:true,coupon:true});
 const cleanUser = (u) =>
   u
     ? Object.fromEntries(
@@ -125,6 +128,7 @@ export function createApp(db, { production = false } = {}) {
   const app = express();
   app.locals.db = db;
   app.disable("x-powered-by");
+  app.enable("case sensitive routing");
   app.set("trust proxy", 1);
   app.use(
     helmet({
@@ -215,15 +219,7 @@ export function createApp(db, { production = false } = {}) {
         )
           fail(403, "Request origin is not allowed.");
       }
-      if (req.path.startsWith("/admin")) {
-        if (!staff(req.user)) fail(403, "Admin access required.");
-        const read = req.method === "GET";
-        const limited = ["/admin/orders", "/admin/notifications"];
-        if (!manager(req.user) && !limited.some((x) => req.path.startsWith(x)))
-          fail(403, "Manager permission required.");
-        if (req.path.startsWith("/admin/team") && req.user.role !== "owner")
-          fail(403, "Owner permission required.");
-      }
+      if (req.path==='/admin'||req.path.startsWith('/admin/')) await guard(db,req);
       next();
     } catch (e) {
       next(e);
@@ -236,12 +232,25 @@ export function createApp(db, { production = false } = {}) {
       next(e);
     }
   };
+  workspaceRoutes(app,db,wrap);
+  app.get('/api/shelf',wrap(async(req,res)=>{
+    const slugs=[...new Set(String(req.query.slugs||'').split(',').filter(x=>/^[a-z0-9-]{1,180}$/.test(x)))].slice(0,40);
+    if(!slugs.length)return res.json([]);
+    const rows=await db.all('SELECT * FROM products WHERE archived=0 AND visible=1 AND slug IN ('+slugs.map(()=>'?').join(',')+')',slugs);
+    res.json(slugs.map(s=>rows.find(p=>p.slug===s)).filter(Boolean).map(p=>publicProduct(p,req.user)));
+  }));
+  app.get('/api/offer',wrap(async(req,res)=>{
+    const a=(await settings(db)).studio;
+    const c=a?.promoEnabled&&a.promoCode&&await db.one('SELECT * FROM coupons WHERE code=? AND enabled=1',[a.promoCode]);
+    res.json({active:!!(c&&c.uses<c.max_uses&&(!c.starts_at||now()>=c.starts_at)&&(!c.expires_at||now()<=c.expires_at))});
+  }));
   app.get(
     "/api/bootstrap",
     wrap(async (req, res) =>
       res.json({
         settings: await settings(db),
         user: cleanUser(req.user),
+        modules: staff(req.user)?available(req.user.role,await storePolicy(db)):[],
         csrf: req.csrf,
         categories: await db.all(
           "SELECT * FROM taxonomy WHERE kind='categories' ORDER BY name",
@@ -305,7 +314,7 @@ export function createApp(db, { production = false } = {}) {
         {
           featured: "featured DESC,name ASC",
           bestsellers:
-            "(SELECT COALESCE(SUM(oi.qty),0) FROM order_items oi JOIN orders o ON o.id=oi.order_id WHERE oi.product_id=products.id AND o.payment_status IN ('paid','partially_refunded')) DESC,featured DESC,name ASC",
+            "(SELECT COALESCE(SUM(oi.qty),0) FROM order_items oi JOIN orders o ON o.id=oi.order_id WHERE oi.product_id=products.id AND o.sales_archived=0 AND o.payment_status IN ('paid','partially_refunded')) DESC,featured DESC,name ASC",
           price_asc: "price ASC",
           price_desc: "price DESC",
           name: "name ASC",
@@ -505,7 +514,7 @@ export function createApp(db, { production = false } = {}) {
   app.post(
     "/api/orders/quote",
     wrap(async (req, res) => {
-      const b = parse(checkoutSchema, req.body);
+      const b = parse(quoteSchema, req.body);
       await expire(db);
       const s = await settings(db);
       const c = await db.tx(() => calculate(db, b, req.user, s));
@@ -540,13 +549,14 @@ export function createApp(db, { production = false } = {}) {
     if (
       !o ||
       !(
-        staff(req.user) ||
+        req.adminAccess === true ||
         (o.user_id && o.user_id === req.user?.id) ||
         (req.get("x-order-token") &&
           same(hash(req.get("x-order-token")), o.token_hash))
       )
     )
       fail(404, "Order not found or access denied.");
+    if(o.sales_archived&&req.adminAccess)fail(404,"Order is archived.");
     return o;
   }
   app.get(
@@ -574,7 +584,7 @@ export function createApp(db, { production = false } = {}) {
       if (!req.user) fail(401, "Sign in to view your orders");
       res.json(
         await db.all(
-          "SELECT ref,total,status,payment_status,created_at FROM orders WHERE user_id=? ORDER BY created_at DESC LIMIT 200",
+          "SELECT ref,total,status,payment_status,created_at FROM orders WHERE sales_archived=0 AND user_id=? ORDER BY created_at DESC LIMIT 200",
           [req.user.id],
         ),
       );
@@ -585,7 +595,7 @@ export function createApp(db, { production = false } = {}) {
     wrap(async (req, res) => {
       const o = await permittedOrder(req);
       if (
-        o.payment_status !== "unpaid" ||
+        o.sales_archived || o.payment_status !== "unpaid" ||
         o.stock_state !== "reserved" ||
         Number(o.expires_at) < now()
       )
@@ -620,7 +630,7 @@ export function createApp(db, { production = false } = {}) {
           amount: o.total,
           currency: "NGN",
           reference,
-          callback_url: `${process.env.PUBLIC_URL}/track?ref=${o.ref}`,
+          callback_url: `${publicOrigin()}/track?ref=${o.ref}`,
           metadata: { order_ref: o.ref },
         });
       } catch (e) {
@@ -670,7 +680,7 @@ export function createApp(db, { production = false } = {}) {
       const from = Number(req.query.from) || 0,
         to = Number(req.query.to) || now();
       const orders = await db.all(
-        "SELECT * FROM orders WHERE created_at>=? AND created_at<=?",
+        "SELECT * FROM orders WHERE sales_archived=0 AND created_at>=? AND created_at<=?",
         [from, to],
       );
       const paid = orders.filter((o) =>
@@ -713,13 +723,13 @@ export function createApp(db, { production = false } = {}) {
         refunds: Number(
           (
             await db.one(
-              "SELECT COALESCE(SUM(amount),0) AS n FROM refunds WHERE status='completed' AND created_at>=? AND created_at<=?",
+              "SELECT COALESCE(SUM(amount),0) AS n FROM refunds WHERE order_id IN (SELECT id FROM orders WHERE sales_archived=0) AND status='completed' AND created_at>=? AND created_at<=?",
               [from, to],
             )
           ).n,
         ),
         products: await db.all(
-          "SELECT oi.name,p.category,SUM(oi.qty) AS units,SUM(oi.qty*oi.unit_price) AS revenue FROM order_items oi JOIN orders o ON o.id=oi.order_id JOIN products p ON p.id=oi.product_id WHERE o.payment_status IN ('paid','partially_refunded') AND o.created_at>=? AND o.created_at<=? GROUP BY oi.name,p.category ORDER BY revenue DESC LIMIT 30",
+          "SELECT oi.name,p.category,SUM(oi.qty) AS units,SUM(oi.qty*oi.unit_price) AS revenue FROM order_items oi JOIN orders o ON o.id=oi.order_id JOIN products p ON p.id=oi.product_id WHERE o.sales_archived=0 AND o.payment_status IN ('paid','partially_refunded') AND o.created_at>=? AND o.created_at<=? GROUP BY oi.name,p.category ORDER BY revenue DESC LIMIT 30",
           [from, to],
         ),
       });
@@ -727,6 +737,7 @@ export function createApp(db, { production = false } = {}) {
   );
   app.get('/api/admin/system', wrap(async (req,res)=>{
     await db.one('SELECT 1 AS ready');
+    if(req.user.role!=="developer")return res.json({running:true});
     res.json({database:db.postgres?'PostgreSQL':'SQLite',schemaReady:true,
       publicOrigin:publicOrigin(),storageConfigured:['S3_BUCKET','S3_PUBLIC_URL','S3_ACCESS_KEY_ID','S3_SECRET_ACCESS_KEY'].every(k=>!!process.env[k]),
       emailConfigured:!!(process.env.SMTP_HOST&&process.env.SMTP_FROM),
@@ -815,7 +826,7 @@ export function createApp(db, { production = false } = {}) {
     wrap(async (req, res) =>
       res.json(
         await db.all(
-          "SELECT s.*,p.name FROM stock_movements s JOIN products p ON p.id=s.product_id ORDER BY s.created_at DESC LIMIT 1000",
+          "SELECT s.*,p.name FROM stock_movements s JOIN products p ON p.id=s.product_id "+(req.user.role==="developer"?"":"WHERE s.actor NOT IN (SELECT email FROM users WHERE role='developer') ")+"ORDER BY s.created_at DESC LIMIT 1000",
         ),
       ),
     ),
@@ -824,7 +835,7 @@ export function createApp(db, { production = false } = {}) {
     "/api/admin/orders",
     wrap(async (req, res) => {
       let rows = await db.all(
-        "SELECT * FROM orders ORDER BY created_at DESC LIMIT 5000",
+        "SELECT * FROM orders WHERE sales_archived=0 ORDER BY created_at DESC LIMIT 5000",
       );
       const q = String(req.query.q || "").toLowerCase();
       rows = rows.filter(
@@ -928,6 +939,7 @@ export function createApp(db, { production = false } = {}) {
         req.body,
       );
       await event(db, o.id, b.note, 1);
+      await audit(db,req.user,"order.note",o.ref);
       res.json({ ok: true });
     }),
   );
@@ -1038,7 +1050,7 @@ export function createApp(db, { production = false } = {}) {
     wrap(async (req, res) =>
       res.json(
         await db.all(
-          "SELECT id,name,email,phone,business,role,wholesale_status,created_at FROM users ORDER BY created_at DESC",
+          "SELECT id,name,email,phone,business,role,wholesale_status,created_at FROM users WHERE role IN ('customer','manager','staff','owner') ORDER BY created_at DESC",
         ),
       ),
     ),
@@ -1057,8 +1069,8 @@ export function createApp(db, { production = false } = {}) {
       const u = await db.one("SELECT id,role FROM users WHERE id=?", [
         req.params.id,
       ]);
-      if (!u) fail(404, "Customer not found.");
-      if (u.role !== "customer" && req.user.role !== "owner")
+      if (!u || u.role==="developer") fail(404, "Customer not found.");
+      if (u.role !== "customer" && !["owner","developer"].includes(req.user.role))
         fail(403, "Only the owner can change staff contact records.");
       await update(db, "users", b, "id", u.id);
       await audit(db, req.user, "customer.update", u.id);
@@ -1114,6 +1126,7 @@ export function createApp(db, { production = false } = {}) {
         }),
         req.body,
       );
+      if(!(await db.one("SELECT id FROM users WHERE id=? AND role='customer'",[req.params.id])))fail(404,"Customer not found.");
       await update(
         db,
         "users",
@@ -1146,7 +1159,7 @@ export function createApp(db, { production = false } = {}) {
           email: z.email(),
           name: z.string().min(2),
           password: z.string().min(12).max(128),
-          role: z.enum(["manager", "staff"]),
+          role: z.enum(req.user.role==="developer"?["owner","manager","staff"]:["manager","staff"]),
         }),
         req.body,
       );
@@ -1172,7 +1185,7 @@ export function createApp(db, { production = false } = {}) {
       const u = await db.one("SELECT role FROM users WHERE id=?", [
         req.params.id,
       ]);
-      if (!u || u.role === "owner")
+      if (!u || ["owner","developer"].includes(u.role))
         fail(400, "Owner roles cannot be changed here.");
       await update(db, "users", b, "id", req.params.id);
       await db.query("DELETE FROM sessions WHERE user_id=?", [req.params.id]);
@@ -1196,6 +1209,7 @@ export function createApp(db, { production = false } = {}) {
     "/api/admin/content",
     wrap(async (req, res) => {
       const b = parse(z.object({
+        studio:z.object({season:z.enum(['signature','christmas','newyear']).optional(),effect:z.enum(['none','snow','balloons','confetti']).optional(),productSpeed:z.number().int().min(10).max(240).optional(),brandSpeed:z.number().int().min(10).max(240).optional(),productSlugs:z.array(z.string().max(180)).max(40).optional(),brandSlugs:z.array(z.string().max(180)).max(40).optional(),promoSlugs:z.array(z.string().max(180)).max(40).optional(),promoEnabled:z.boolean().optional(),promoCode:z.string().max(60).optional(),promoText:z.string().max(320).optional()}).optional(),
         primary:z.string(),background:z.string(),whatsapp:z.string(),
         sections:z.array(z.object({type:z.string(),title:z.string(),subtitle:z.string().optional(),visible:z.boolean()}).passthrough()),
         banners:z.record(z.string(),z.array(z.object({title:z.string(),href:z.string().optional(),image:z.string().optional(),mobileImage:z.string().optional()}).passthrough()).max(40)),
@@ -1331,8 +1345,10 @@ export function createApp(db, { production = false } = {}) {
               .regex(/^[A-Z0-9_-]+$/)
               .max(60),
             type: z.enum(["percent", "fixed"]),
-            value: money,
+            value: money.positive(),
             minimum: money,
+            min_qty:z.number().int().min(0).max(10000).default(0),
+            category:z.string().max(100).default(''),
             max_uses: z.number().int().min(1),
             starts_at: money.nullable(),
             expires_at: money.nullable(),
@@ -1375,7 +1391,7 @@ export function createApp(db, { production = false } = {}) {
     wrap(async (req, res) => {
       const f = req.file;
       if (!f) fail(400, "Select an image.");
-      const b = f.buffer;
+      let b = f.buffer;
       let ext;
       if (
         b.subarray(0, 8).equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]))
@@ -1388,7 +1404,8 @@ export function createApp(db, { production = false } = {}) {
       )
         ext = "webp";
       else fail(400, "Upload a PNG, JPEG or WebP image.");
-      const key = id() + "." + ext;
+      if(req.body?.purpose==='product'){try{b=await (await import('./product-image.mjs')).productImage(b);ext='webp'}catch{fail(400,'This product image could not be processed. Upload a smaller, valid packshot.')}}
+      const key = (req.body?.purpose==='product'?'lp-branded-':'')+ id() + "." + ext;
       if (process.env.S3_BUCKET) {
         const { S3Client, PutObjectCommand } = await import(
           "@aws-sdk/client-s3"
@@ -1537,7 +1554,7 @@ export function createApp(db, { production = false } = {}) {
         products:
           "SELECT sku,slug,name,category,brand,size,price,wholesale_price,stock,visible FROM products WHERE archived=0",
         orders:
-          "SELECT ref,name,email,phone,zone,channel,pricing,total,discount,delivery,payment_status,status,created_at FROM orders",
+          "SELECT ref,name,email,phone,zone,channel,pricing,total,discount,delivery,payment_status,status,created_at FROM orders WHERE sales_archived=0",
         customers:
           "SELECT name,email,phone,business,wholesale_status FROM users",
         stock: "SELECT * FROM stock_movements",
@@ -1565,7 +1582,7 @@ export function createApp(db, { production = false } = {}) {
     wrap(async (req, res) =>
       res.json(
         await db.all(
-          "SELECT * FROM audit_log ORDER BY created_at DESC LIMIT 1000",
+          "SELECT * FROM audit_log "+(req.user.role==="developer"?"":"WHERE actor IN (SELECT email FROM users WHERE role<>'developer') ")+"ORDER BY created_at DESC LIMIT 1000",
         ),
       ),
     ),
@@ -1612,7 +1629,7 @@ export function createApp(db, { production = false } = {}) {
     res
       .type("text/plain")
       .send(
-        `User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /account\nDisallow: /checkout\nDisallow: /track\nSitemap: ${process.env.PUBLIC_URL}/sitemap.xml`,
+        `User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /developer\nDisallow: /account\nDisallow: /checkout\nDisallow: /track\nSitemap: ${process.env.PUBLIC_URL}/sitemap.xml`,
       ),
   );
   app.get(
@@ -1651,6 +1668,7 @@ export function createApp(db, { production = false } = {}) {
       setHeaders: (r) => r.set("X-Content-Type-Options", "nosniff"),
     }),
   );
+  if(production)app.get('/service-worker.js',(req,res,next)=>res.set('Cache-Control','no-cache, max-age=0, must-revalidate').sendFile(resolve('dist/service-worker.js'),err=>{if(err)next()}));
   app.use(express.static(resolve("public")));
   app.get(
     "/api/render",

@@ -24,3 +24,5 @@ CREATE INDEX IF NOT EXISTS products_category ON products(category);
 CREATE INDEX IF NOT EXISTS events_order ON order_events(order_id);
 
 CREATE INDEX IF NOT EXISTS products_catalogue_order ON products(archived,visible,featured,name,id);
+CREATE TABLE IF NOT EXISTS private_settings (id TEXT PRIMARY KEY,data TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS order_claims (token_hash TEXT PRIMARY KEY,user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,expires_at BIGINT NOT NULL,cutoff BIGINT NOT NULL);

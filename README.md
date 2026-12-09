@@ -1,3 +1,5 @@
+> **Updating an existing Liquor Plug store?** Read [START-HERE.md](START-HERE.md) before deploying.
+
 # Liquor Plug
 
 Mobile-first retail and wholesale drinks store, with an Express API, React storefront, admin dashboard, Paystack integration and WhatsApp order handoff. Black and #4E0707 branding. This is the application source, not a static-only landing page.

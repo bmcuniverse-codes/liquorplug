@@ -1,3 +1,4 @@
+import {DeveloperControl,MotionEditor} from "./Developer";
 import React, { useState, useEffect } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import {
@@ -32,6 +33,7 @@ import { useStore, Banner, Field, Button, ErrorBox, Busy } from "./main";
 import { api, money, date, slug } from "./api";
 import {SocialEditor,EditorialEditor,AdvertisingEditor,FooterEditor} from "./ContentExtras";
 const tabs = [
+  ["control","Developer controls",Shield],
   ["overview", "Overview", LayoutDashboard],
   ["orders", "Orders", ShoppingBag],
   ["products", "Products", Package],
@@ -39,7 +41,7 @@ const tabs = [
   ["customers", "Customers", Users],
   ["content", "Website editor", Paintbrush],
   ["zones", "Delivery areas", MapPin],
-  ["coupons", "Promotions", Ticket],
+  ["coupons", "Coupons", Ticket],
   ["taxonomy", "Categories & brands", Layers],
   ["import", "Import & export", Upload],
   ["team", "Team access", Shield],
@@ -118,7 +120,7 @@ function SaveForm({ children, onSave, label = "Save changes" }) {
     </form>
   );
 }
-function ImageField({ label, value, onChange }) {
+function ImageField({ label, value, onChange, productPhoto=false }) {
   const [error, setError] = useState(""),
     [busy, setBusy] = useState(false);
   return (
@@ -147,6 +149,7 @@ function ImageField({ label, value, onChange }) {
                 setError("");
                 try {
                   const form = new FormData();
+                  if(productPhoto)form.append("purpose","product");
                   form.append("file", f);
                   const r = await api("/admin/upload", {
                     method: "POST",
@@ -204,6 +207,7 @@ function Table({
     </div>
   );
 }
+function DeveloperOnly({children}){const {user}=useStore();return user?.role==='developer'?children:null}
 function PageHeader({ title, subtitle, children }) {
   return (
     <div className="admin-page-title">
@@ -216,8 +220,9 @@ function PageHeader({ title, subtitle, children }) {
   );
 }
 export default function Admin() {
-  const { user } = useStore();
-  const path = useLocation().pathname.split("/")[2] || "overview";
+  const { user,modules=[] } = useStore();
+  const location=useLocation();const base=user?.role==="developer"?"/developer":"/admin";
+  const path = location.pathname.split("/")[2] || "overview";
   const navigate = useNavigate();
   if (!user)
     return (
@@ -232,7 +237,7 @@ export default function Admin() {
         </div>
       </main>
     );
-  if (!["owner", "manager", "staff"].includes(user.role))
+  if (!["developer","owner", "manager", "staff"].includes(user.role))
     return (
       <main className="container section">
         <h1>Store access required</h1>
@@ -240,25 +245,22 @@ export default function Admin() {
         <Link to="/account">Back to your account</Link>
       </main>
     );
-  const allowed =
-    user.role === "owner"
-      ? tabs.map((x) => x[0])
-      : user.role === "manager"
-        ? managerTabs
-        : ["orders", "notifications"];
+  if(location.pathname.startsWith('/developer')&&user.role!=='developer')return <main className="container section"><h1>Developer access required</h1><Link to="/admin">Go to store dashboard</Link></main>;
+  const allowed=modules;
+  if(!allowed.length)return <main className="container section">No store modules assigned.</main>;
   const current = allowed.includes(path) ? path : allowed[0];
   return (
     <main className="admin-shell">
       <aside className="admin-sidebar">
         <div className="admin-label">
-          STORE CONTROL <small>{user.role}</small>
+          {user.role==="developer"?"DEVELOPER WORKSPACE":"STORE WORKSPACE"} <small>{user.role}</small>
         </div>
         <nav>
           {tabs
             .filter((t) => allowed.includes(t[0]))
             .map(([key, label, Icon]) => (
               <Link
-                to={"/admin/" + key}
+                to={base+"/" + key}
                 className={current === key ? "active" : ""}
                 key={key}
               >
@@ -277,7 +279,7 @@ export default function Admin() {
           <select
             aria-label="Dashboard section"
             value={current}
-            onChange={(e) => navigate("/admin/" + e.target.value)}
+            onChange={(e) => navigate(base+"/" + e.target.value)}
           >
             {tabs
               .filter((t) => allowed.includes(t[0]))
@@ -290,7 +292,7 @@ export default function Admin() {
         </div>
         {
           {
-            overview: <Overview />,
+            control:<DeveloperControl/>, overview: <Overview />,
             orders: <Orders />,
             products: <Products />,
             inventory: <Inventory />,
@@ -608,7 +610,7 @@ function ProductEditor({ product, onClose, onSaved }) {
             />
           ))}
         </div>
-        <ImageField
+        <ImageField productPhoto
           label="Main product image"
           value={p.image}
           onChange={(v) => set("image", v)}
@@ -616,7 +618,7 @@ function ProductEditor({ product, onClose, onSaved }) {
         <h3>Image gallery</h3>
         {p.gallery.map((im, i) => (
           <div className="editor-block" key={i}>
-            <ImageField
+            <ImageField productPhoto
               label={"Gallery image " + (i + 1)}
               value={im}
               onChange={(v) =>
@@ -707,9 +709,9 @@ function Products() {
               setPage(1);
             }}
           />
-          <a className="button outline" href="/api/admin/export/products">
+          <DeveloperOnly><a className="button outline" href="/api/admin/export/products">
             <Download size={16} /> Export
-          </a>
+          </a></DeveloperOnly>
         </div>
         <ErrorBox>{error}</ErrorBox>
         {data ? (
@@ -809,7 +811,7 @@ function Products() {
   );
 }
 function Inventory() {
-  const { data, error, reload } = useData("/admin/products");
+  const { data, error, reload } = useData("/admin/stock/items");
   const [edit, setEdit] = useState(null),
     [q, setQ] = useState("");
   const history = useData("/admin/stock");
@@ -916,9 +918,9 @@ function Orders() {
         title="From bag to doorstep."
         subtitle="Online and WhatsApp orders, together in one place."
       >
-        <a className="button outline" href="/api/admin/export/orders">
+        <DeveloperOnly><a className="button outline" href="/api/admin/export/orders">
           <Download size={16} /> Export orders
-        </a>
+        </a></DeveloperOnly>
       </PageHeader>
       <section className="admin-card">
         <div className="admin-toolbar">
@@ -1232,9 +1234,9 @@ function Customers() {
         title="The good company."
         subtitle="Customer accounts and wholesale applications."
       >
-        <a className="button outline" href="/api/admin/export/customers">
+        <DeveloperOnly><a className="button outline" href="/api/admin/export/customers">
           Export customers <Download size={16} />
-        </a>
+        </a></DeveloperOnly>
       </PageHeader>
       <section className="admin-card">
         <Field
@@ -1424,6 +1426,7 @@ function Content() {
           "sections",
           "copy",
           "branding",
+          "motion & offers",
           "navigation",
           "business",
           "social media",
@@ -1444,7 +1447,7 @@ function Content() {
         ))}
       </div>
       <section className="admin-card">
-        {tab === "banners" ? (
+        {tab==="motion & offers"?<MotionEditor draft={draft} set={set}/>:tab === "banners" ? (
           <>
             <h2>Banner carousels</h2>
             <label className="check"><input type="checkbox" checked={draft.carousel?.autoplay!==false} onChange={e=>set('carousel',{...draft.carousel,autoplay:e.target.checked})}/>Automatically advance slides</label>
@@ -2012,6 +2015,7 @@ function Zones() {
   );
 }
 function Coupons() {
+  const {categories}=useStore();
   const { data, error, reload } = useData("/admin/coupons");
   const [edit, setEdit] = useState(null);
   return (
@@ -2028,7 +2032,7 @@ function Coupons() {
               type: "percent",
               value: 10,
               minimum: 0,
-              max_uses: 100,
+              min_qty:0, category:"", max_uses:2147483647,
               enabled: 1,
               starts_at: null,
               expires_at: null,
@@ -2050,10 +2054,10 @@ function Coupons() {
                 render: (r) =>
                   r.type === "percent" ? r.value + "%" : money(r.value),
               },
-              { label: "Minimum", render: (r) => money(r.minimum) },
+              {label:"Minimum units",render:r=>r.min_qty||"Any"},{label:"Category",render:r=>r.category||"All"},
               {
                 label: "Uses",
-                render: (r) => (r.uses || 0) + " / " + r.max_uses,
+                render:r=>r.uses||0,
               },
               {
                 label: "Status",
@@ -2077,7 +2081,7 @@ function Coupons() {
             }}
           >
             <Field
-              label="Coupon code"
+              label="Name of the coupon (the code customers enter)"
               value={edit.code}
               required
               onChange={(e) =>
@@ -2112,49 +2116,9 @@ function Coupons() {
                 })
               }
             />
-            <Field
-              label="Minimum spend ₦"
-              type="number"
-              min="0"
-              value={inputMoney(edit.minimum)}
-              onChange={(e) =>
-                setEdit({ ...edit, minimum: kobo(e.target.value) })
-              }
-            />
-            <Field
-              label="Maximum uses"
-              type="number"
-              min="1"
-              value={edit.max_uses}
-              onChange={(e) =>
-                setEdit({ ...edit, max_uses: Number(e.target.value) })
-              }
-            />
-            {["starts_at", "expires_at"].map((k) => (
-              <Field
-                key={k}
-                label={k === "starts_at" ? "Starts" : "Expires"}
-                type="datetime-local"
-                value={
-                  edit[k]
-                    ? new Date(
-                        Number(edit[k]) -
-                          new Date().getTimezoneOffset() * 60000,
-                      )
-                        .toISOString()
-                        .slice(0, 16)
-                    : ""
-                }
-                onChange={(e) =>
-                  setEdit({
-                    ...edit,
-                    [k]: e.target.value
-                      ? new Date(e.target.value).getTime()
-                      : null,
-                  })
-                }
-              />
-            ))}
+            <Field label="Minimum quantity (optional)" type="number" min="0" value={edit.min_qty||''} onChange={e=>setEdit({...edit,min_qty:Number(e.target.value)})}/>
+            <Field label="Applies to category (optional)"><select value={edit.category||''} onChange={e=>setEdit({...edit,category:e.target.value})}><option value="">All categories</option>{categories.map(c=><option key={c.id}>{c.name}</option>)}</select></Field>
+            <details><summary>Minimum spend for a spend-based offer (optional)</summary><Field label="Minimum spend ₦" type="number" min="0" value={inputMoney(edit.minimum)} onChange={e=>setEdit({...edit,minimum:kobo(e.target.value)})}/></details>
             <label className="check">
               <input
                 type="checkbox"
@@ -2376,6 +2340,7 @@ function Imports() {
   );
 }
 function Team() {
+  const {user}=useStore();
   const { data, error, reload } = useData("/admin/team");
   const [add, setAdd] = useState(false);
   return (
@@ -2446,6 +2411,7 @@ function Team() {
             />
             <Field label="Role">
               <select name="role">
+                {user.role==="developer"&&<option value="owner">Owner</option>}
                 <option value="staff">Staff</option>
                 <option value="manager">Manager</option>
               </select>
@@ -2539,6 +2505,6 @@ function Notifications() {
 }
 
 function SystemStatus(){
- const {data,error,reload}=useData('/admin/system');
+ const {data,error,reload}=useData('/admin/system'); const {user}=useStore(); if(user.role!=='developer')return <section className='admin-card'><h1>System status</h1><p role='status'>{error?'🔴 Unavailable':data?'🟢 Running':'Checking…'}</p><button onClick={reload}>Refresh</button></section>;
  return <><PageHeader title="Store configuration" subtitle="Private checks for the database and connected services."><button className="button outline" onClick={reload}>Refresh checks</button></PageHeader><ErrorBox>{error}</ErrorBox>{data&&<section className="admin-card"><h2>Services</h2><dl className="system-status">{Object.entries(data).filter(([key])=>key!=='recentErrors').map(([key,value])=><React.Fragment key={key}><dt>{key.replace(/([A-Z])/g,' $1')}</dt><dd>{typeof value==='boolean'?(value?'Ready':'Not configured'):String(value)}</dd></React.Fragment>)}</dl><p className="help">Configured means environment values are present. Run a real payment, email and upload test to verify each provider.</p><h3>Recent errors on this server instance</h3>{data.recentErrors?.length?<Table rows={data.recentErrors} columns={[{label:'Reference',key:'id'},{label:'Code',key:'code'},{label:'Path',key:'path'},{label:'When',key:'time'}]}/>:<p>No recent errors on this instance.</p>}</section>}</>;
 }

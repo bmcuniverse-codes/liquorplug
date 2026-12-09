@@ -11,6 +11,7 @@ export const checkoutSchema = z.object({
   channel: z.enum(["paystack", "whatsapp"]),
   coupon: z.string().max(60).default(""),
   ageConfirmed: z.literal(true),
+  expectedTotal:z.number().int().nonnegative().optional(),
   pricing: z.enum(["retail", "wholesale"]).default("retail"),
   idempotencyKey: z.string().min(16).max(120),
   items: z
@@ -169,12 +170,15 @@ export async function calculate(db, b, user, settings) {
         400,
         "This coupon is unavailable or its minimum spend has not been met.",
       );
-    if (b.pricing === "wholesale" || items.some((it) => it.unit < it.p.price))
+    const eligible=items.filter(it=>!coupon.category||it.p.category===coupon.category);
+    if(!eligible.length || eligible.reduce((n,it)=>n+it.qty,0)<coupon.min_qty) fail(400,'This cart does not meet the coupon category or quantity requirement.');
+    const basis=eligible.reduce((n,it)=>n+it.qty*it.unit,0);
+    if (b.pricing === "wholesale" || eligible.some((it) => it.unit < it.p.price))
       fail(400, "Coupons cannot be combined with wholesale or sale pricing.");
     discount =
       coupon.type === "percent"
-        ? Math.floor((subtotal * coupon.value) / 100)
-        : Math.min(subtotal, coupon.value);
+        ? Math.floor((basis * coupon.value) / 100)
+        : Math.min(basis, coupon.value);
   }
   return {
     items,
@@ -197,6 +201,7 @@ export async function createOrder(db, b, user, settings) {
         "This checkout was already submitted. Open your order confirmation or start a fresh checkout.",
       );
     const c = await calculate(db, b, user, settings);
+    if(b.expectedTotal!==undefined&&b.expectedTotal!==c.total)fail(409,"Your total changed. Refresh your quote before paying.");
     const orderId = id(),
       secret = token(),
       ref =
@@ -240,10 +245,11 @@ export async function createOrder(db, b, user, settings) {
       await db.query("UPDATE coupons SET uses=uses+1 WHERE id=?", [
         c.coupon.id,
       ]);
+    if(c.total===0)await db.query("UPDATE orders SET payment_status='paid',status='confirmed',stock_state='committed' WHERE id=?",[orderId]);
     await event(
       db,
       orderId,
-      b.channel === "whatsapp"
+      c.total===0 ? "Order confirmed. No payment was due." : b.channel === "whatsapp"
         ? "WhatsApp checkout initiated. Message delivery is not yet confirmed."
         : "Order created. Awaiting payment.",
     );
@@ -251,7 +257,7 @@ export async function createOrder(db, b, user, settings) {
       db,
       b.email,
       `Order ${ref} received`,
-      `Hello ${b.name},\nWe have received your order ${ref}. Total: NGN ${(c.total / 100).toLocaleString("en-NG")}. Payment has not yet been confirmed.\nYour stock reservation lasts 30 minutes.\nLiquor Plug`,
+      `Hello ${b.name},\nWe have received your order ${ref}. Total: NGN ${(c.total / 100).toLocaleString("en-NG")}. ${c.total===0?'No payment is due. Your order is confirmed.':'Payment has not yet been confirmed. Your stock reservation lasts 30 minutes.'}\nLiquor Plug`,
     );
     await enqueue(
       db,
@@ -259,7 +265,7 @@ export async function createOrder(db, b, user, settings) {
       `New ${b.channel} order ${ref}`,
       `${b.name} placed order ${ref}. View it securely in your admin dashboard.`,
     );
-    const msg = `Hello Liquor Plug! Order ${ref}\n${c.items.map(({ p, qty, unit }) => `${qty} × ${p.name} (${p.size}): NGN ${((unit * qty) / 100).toLocaleString("en-NG")}`).join("\n")}\nSubtotal: NGN ${c.subtotal / 100}\nDiscount: NGN ${c.discount / 100}\nDelivery: NGN ${c.delivery / 100}\nTotal: NGN ${c.total / 100}\nName: ${b.name}\nPhone: ${b.phone}\nArea: ${c.zone}\nAddress: ${b.address}\nNote: ${b.note}\nPayment pending. Please confirm my order.`;
+    const msg = `Hello Liquor Plug! Order ${ref}\n${c.items.map(({ p, qty, unit }) => `${qty} × ${p.name} (${p.size}): NGN ${((unit * qty) / 100).toLocaleString("en-NG")}`).join("\n")}\nSubtotal: NGN ${c.subtotal / 100}\nDiscount: NGN ${c.discount / 100}\nDelivery: NGN ${c.delivery / 100}\nTotal: NGN ${c.total / 100}\nName: ${b.name}\nPhone: ${b.phone}\nArea: ${c.zone}\nAddress: ${b.address}\nNote: ${b.note}\n${c.total===0?'No payment due.':'Payment pending.'} Please confirm my order.`;
     return {
       ref,
       token: secret,

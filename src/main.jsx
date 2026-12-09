@@ -1,3 +1,4 @@
+import {HeaderSearch,Ribbon,StoreDecor} from "./Signature";
 import React, { useState, useEffect, useContext, createContext, useRef, useCallback } from "react";
 import { createRoot } from "react-dom/client";
 import {
@@ -35,6 +36,7 @@ import { api, setCsrf, money, date } from "./api";
 import Admin from "./Admin";
 import "./styles.css";
 import "./enhancements.css";
+import "./signature.css";
 import "./pwa";
 import {Carousel,SocialLinks,PromoBanner,EditorialSection,Advertising,FooterFeatures,InstallApp} from "./StorefrontExtras";
 import {mergeProducts} from "../shared/storefront.mjs";
@@ -47,7 +49,7 @@ function Copy({ name, children }) {
 export function Busy({ text = "Loading…" }) {
   return (
     <div className="loading" role="status">
-      <span className="spinner" />
+      <img className="loading-crest" src="/media/identity/crest.webp" alt="" />
       {text}
     </div>
   );
@@ -78,6 +80,7 @@ const fallback = (e) => {
   if (!e.currentTarget.src.endsWith("placeholder.svg"))
     e.currentTarget.src = "/placeholder.svg";
 };
+function needsStamp(url){return !!url&&!url.includes("/media/cutouts/")&&!url.includes("lp-branded-")&&!url.includes("placeholder.svg")}
 function App() {
   const [boot, setBoot] = useState(null),
     [error, setError] = useState(""),
@@ -98,6 +101,9 @@ function App() {
   };
   useEffect(() => {
     refresh().catch((e) => setError(e.message));
+    let last=Date.now();
+    const resume=()=>{if(!document.hidden&&Date.now()-last>60000){last=Date.now();refresh().then(()=>window.dispatchEvent(new Event('lp:catalog-refresh'))).catch(()=>{})}};
+    document.addEventListener('visibilitychange',resume);window.addEventListener('pageshow',resume);return()=>{document.removeEventListener('visibilitychange',resume);window.removeEventListener('pageshow',resume)};
   }, []);
   useEffect(
     () => localStorage.setItem("lp_cart", JSON.stringify(cart)),
@@ -157,7 +163,7 @@ function App() {
         setPreview,
       }}
     >
-      <div
+      <div className={"signature theme-"+((preview||boot.settings).studio?.season||"signature")}
         style={{
           "--wine": (preview || boot.settings).primary,
           "--ink": (preview || boot.settings).background,
@@ -210,6 +216,7 @@ function Shell() {
         <Route path="/track" element={<Track />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/policy/:type" element={<Policy />} />
+        <Route path="/developer/*" element={<Admin/>}/>
         <Route path="/admin/*" element={<Admin />} />
         <Route
           path="*"
@@ -222,6 +229,7 @@ function Shell() {
           }
         />
       </Routes>
+      <StoreDecor/>
       <FooterFeatures />
       <InstallApp />
       <Footer />
@@ -233,8 +241,8 @@ function Brand() {
   const { settings } = useStore();
   return (
     <Link className="brand" to="/">
-      {settings.logo ? (
-        <img src={settings.logo} alt={settings.brand} />
+      {(settings.logo||"/media/identity/wordmark.webp") ? (
+        <img src={settings.logo||"/media/identity/wordmark.webp"} alt={settings.brand} />
       ) : (
         <>
           <span className="brand-icon">
@@ -253,10 +261,11 @@ function Brand() {
 }
 function Header() {
   const { settings, cart, user, refresh } = useStore();
-  const [open, setOpen] = useState(false);
+  const [open,setOpen]=useState(false),[searching,searchOpen]=useState(false),[hidden,hide]=useState(false);
+  useEffect(()=>{let last=scrollY,t;const scroll=()=>{if(Math.abs(scrollY-last)<6)return;hide(scrollY>150&&scrollY>last);last=scrollY;clearTimeout(t);t=setTimeout(()=>hide(false),400)};window.addEventListener('scroll',scroll,{passive:true});return()=>{clearTimeout(t);window.removeEventListener('scroll',scroll)}},[]);
   const nav = useNavigate();
   const location = useLocation();
-  useEffect(() => setOpen(false), [location.pathname]);
+  useEffect(()=>{setOpen(false);searchOpen(false)},[location.pathname]);
   const search = (e) => {
     e.preventDefault();
     nav(
@@ -274,7 +283,7 @@ function Header() {
           Wholesale? Let’s talk <ArrowUpRight size={13} />
         </Link>
       </div>
-      <header className="header">
+      <header className={"header"+(hidden&&!searching&&!open?" header-away":"")}>
         <div className="header-inner">
           <button
             className="icon mobile-only"
@@ -292,9 +301,7 @@ function Header() {
             ))}
           </nav>
           <div className="header-actions">
-            <Link className="icon search-icon" to="/shop" aria-label="Search">
-              <Search />
-            </Link>
+            <button className="icon search-toggle" aria-label="Search drinks" aria-expanded={searching} aria-controls="inline-search" onClick={()=>searchOpen(!searching)}><Search/></button>
             <Link className="icon" to="/account" aria-label="Account">
               <UserRound />
             </Link>
@@ -308,17 +315,7 @@ function Header() {
             </Link>
           </div>
         </div>
-        <form className="mobile-search" onSubmit={search}>
-          <Search size={17} />
-          <input
-            name="q"
-            placeholder="Find your drink, brand or occasion"
-            aria-label="Search products"
-          />
-          <button type="submit" aria-label="Search">
-            <ArrowRight size={18} />
-          </button>
-        </form>
+        {searching&&<HeaderSearch close={()=>searchOpen(false)}/>}
       </header>
       {open && (
         <div className="drawer-backdrop" onClick={() => setOpen(false)}>
@@ -340,8 +337,8 @@ function Header() {
             <Link to="/deals">Promotions</Link>
             <Link to="/track">Track an order</Link>
             <Link to="/contact">Contact</Link>
-            {["owner", "manager", "staff"].includes(user?.role) && (
-              <Link to="/admin">Store dashboard</Link>
+            {["developer","owner", "manager", "staff"].includes(user?.role) && (
+              <Link to={user?.role==="developer"?"/developer":"/admin"}>Store dashboard</Link>
             )}
           </nav>
         </div>
@@ -394,10 +391,6 @@ function SectionTitle({ title, subtitle, to }) {
 }
 function Home() {
   const { settings, categories, brands } = useStore();
-  const [data, setData] = useState(null),[error,setError]=useState("");
-  useEffect(() => {
-    let alive=true;api("/products?limit=8").then(d=>alive&&setData(d)).catch(e=>alive&&setError(e.message));return()=>{alive=false;};
-  }, []);
   return (
     <main>
       <Banner />
@@ -432,15 +425,7 @@ function Home() {
             ) : s.type === "featured" ? (
               <section className="section" key={i}>
                 <SectionTitle {...s} to="/shop" />
-                {data ? (
-                  <div className="product-grid">
-                    {data.products.map((p) => (
-                      <ProductCard key={p.id} p={p} />
-                    ))}
-                  </div>
-                ) : error ? <ErrorBox>{error}</ErrorBox> : (
-                  <Busy />
-                )}
+                <Ribbon/>
                 <PromoBanner index={0}/>
               </section>
             ) : s.type === "discovery" || s.type === "recipes" ? (
@@ -462,16 +447,7 @@ function Home() {
             ) : (
               <section className="section" key={i}>
                 <SectionTitle {...s} to="/brands" />
-                <div className="brand-row">
-                  {brands.slice(0, 12).map((b) => (
-                    <Link
-                      key={b.id}
-                      to={"/shop?brand=" + encodeURIComponent(b.name)}
-                    >
-                      {b.name}
-                    </Link>
-                  ))}
-                </div>
+                <Ribbon brandsOnly/>
               </section>
             ),
           )}
@@ -487,7 +463,7 @@ export function ProductCard({ p }) {
     (!p.sale_end || Date.now() <= Number(p.sale_end));
   return (
     <article className="product-card">
-      <Link to={"/product/" + p.slug} className="product-image">
+      <Link to={"/product/" + p.slug} className={"product-image "+(needsStamp(p.image)?"stamp-photo":"")}>
         {sale && <span className="badge">Special price</span>}
         <img
           src={p.image}
@@ -827,13 +803,13 @@ function Product() {
         </p>
         <div className="product-detail">
           <div>
-            <img
+            <div className={needsStamp(image)?"detail-art stamp-photo":"detail-art"}><img
               className="detail-image"
               src={image}
               alt={p.name}
               onError={fallback}
             />
-            <div className="gallery-thumbs">
+            </div><div className="gallery-thumbs">
               {[p.image, ...p.gallery].map((im, i) => (
                 <button
                   key={i}
@@ -851,6 +827,7 @@ function Product() {
             <p>
               {p.size} · {p.category}
             </p>
+            <small className="help">Packaging may vary. The size listed above is the size you are ordering.</small>
             <div className="detail-price">
               {money(sale ? p.sale_price : p.price)}
               {sale && <del>{money(p.price)}</del>}
@@ -1017,7 +994,7 @@ function Cart() {
   );
 }
 function Checkout() {
-  const { cart, setCart, zones, settings, user, paymentsConfigured, notify } =
+  const { cart, setCart, zones, settings, user, paymentsConfigured, notify, refresh } =
     useStore();
   const navigate = useNavigate();
   const [form, setForm] = useState({
@@ -1030,7 +1007,7 @@ function Checkout() {
       coupon: "",
       ageConfirmed: false,
       pricing: "retail",
-      channel: "whatsapp",
+      channel: paymentsConfigured?"paystack":"whatsapp",
     }),
     [lga, setLga] = useState(""),
     [quote, setQuote] = useState(null),
@@ -1042,53 +1019,32 @@ function Checkout() {
     items: cart.map(({ id, qty }) => ({ id, qty })),
     idempotencyKey: key,
   });
-  const field = (k, v) => {
-    setQuote(null);
-    setForm({ ...form, [k]: v });
-  };
-  const review = async (e) => {
-    e.preventDefault();
-    setError("");
-    setBusy(true);
-    try {
-      setQuote(await api("/orders/quote", { method: "POST", body: body() }));
-    } catch (e) {
-      setError(e.message);
-    } finally {
-      setBusy(false);
-    }
-  };
-  const place = async () => {
-    setBusy(true);
-    setError("");
-    try {
-      const o = await api("/orders", { method: "POST", body: body() });
-      localStorage.setItem("lp_order_" + o.ref, o.token);
-      sessionStorage.setItem("lp_last_order", o.ref);
+  const [signup,setSignup]=useState(false),[password,setPassword]=useState(''),[offer,setOffer]=useState(''),[quoteError,setQuoteError]=useState(''),[payLink,setPayLink]=useState(null);
+  const lock=useRef(false);
+  const field=(k,v)=>setForm(prev=>({...prev,[k]:v}));
+  const quoteKey=JSON.stringify({zoneId:form.zoneId,pricing:form.pricing,coupon:form.coupon,items:cart.map(({id,qty})=>({id,qty}))});
+  const currentQuote=quote?.key===quoteKey?quote:null;
+  useEffect(()=>{let alive=true;setQuoteError('');if(!form.zoneId||!cart.length)return;
+    const timer=setTimeout(()=>api('/orders/quote',{method:'POST',body:JSON.parse(quoteKey)}).then(r=>{if(alive)setQuote({...r,key:quoteKey})}).catch(e=>{if(alive)setQuoteError(e.message)}),150);
+    return()=>{alive=false;clearTimeout(timer)};
+  },[quoteKey]);
+  const place=async(e)=>{
+    e.preventDefault();if(lock.current||!currentQuote)return;lock.current=true;setBusy(true);setError('');
+    const tab=form.channel==='paystack'&&currentQuote.total>0?window.open('about:blank','_blank'):null;
+    if(tab)tab.opener=null;
+    let order;
+    try{
+      if(!user&&signup){await api('/auth/register',{method:'POST',body:{name:form.name,email:form.email,password}});const auth=await api('/auth/login',{method:'POST',body:{email:form.email,password}});setCsrf(auth.csrf);await refresh();setPassword('');}
+      order=await api('/orders',{method:'POST',body:{...body(),expectedTotal:currentQuote.total}});
+      localStorage.setItem('lp_order_'+order.ref,order.token);sessionStorage.setItem('lp_last_order',order.ref);
+      if(!order.total){tab?.close();navigate('/track?ref='+order.ref)}else if(form.channel==='paystack'){
+        const payment=await api('/orders/'+order.ref+'/pay',{method:'POST',orderToken:order.token});
+        if(tab&&!tab.closed){tab.location.replace(payment.url);navigate('/track?ref='+order.ref);}
+        else setPayLink({url:payment.url,ref:order.ref});
+      }else navigate('/track?ref='+order.ref,{state:{whatsappUrl:order.whatsappUrl}});
       setCart([]);
-      if (form.channel === "paystack") {
-        try {
-          const p = await api("/orders/" + o.ref + "/pay", {
-            method: "POST",
-            orderToken: o.token,
-          });
-          location.assign(p.url);
-          return;
-        } catch (e) {
-          notify(e.message);
-        }
-      }
-      navigate("/track?ref=" + o.ref, {
-        state: {
-          whatsappUrl: form.channel === "whatsapp" ? o.whatsappUrl : null,
-        },
-      });
-    } catch (e) {
-      setError(e.message);
-      setKey(crypto.randomUUID());
-    } finally {
-      setBusy(false);
-    }
+    }catch(e){tab?.close();if(order){setCart([]);notify(e.message);navigate('/track?ref='+order.ref);}else setError(e.message);}
+    finally{lock.current=false;setBusy(false);}
   };
   return (
     <main>
@@ -1100,12 +1056,12 @@ function Checkout() {
         <p>
           <Copy name="checkoutIntro">Let’s get your order ready.</Copy>
         </p>
-        {!cart.length ? (
+        {payLink?<section className="form-panel"><h2>Continue to Paystack</h2><p>Your browser blocked the new tab. Your order is already saved.</p><a className="button" href={payLink.url} target="_blank" rel="noopener">Open secure payment</a> <Link to={"/track?ref="+payLink.ref}>Track order</Link></section>:!cart.length ? (
           <Link className="button" to="/shop">
             Your bag is empty. Browse drinks.
           </Link>
         ) : (
-          <form className="checkout-layout" onSubmit={review}>
+          <form className="checkout-layout" onSubmit={place}>
             <div className="form-panel">
               <h2>Contact & delivery</h2>
               <div className="form-row">
@@ -1125,6 +1081,7 @@ function Checkout() {
                   onChange={(e) => field("email", e.target.value)}
                 />
               </div>
+              {!user&&<><label className="check"><input type="checkbox" checked={signup} onChange={e=>{setSignup(e.target.checked);setPassword('')}}/>Create an account to track my orders (optional)</label>{signup&&<Field label="Choose a password (12+ characters)" type="password" minLength={12} required value={password} autoComplete="new-password" onChange={e=>setPassword(e.target.value)}/>}</>}
               <Field
                 label="Phone number"
                 type="tel"
@@ -1222,11 +1179,7 @@ function Checkout() {
                   </select>
                 </Field>
               )}
-              <Field
-                label="Coupon code (optional)"
-                value={form.coupon}
-                onChange={(e) => field("coupon", e.target.value.toUpperCase())}
-              />
+              <fieldset className="coupon-box"><legend>Have a coupon code?</legend><p>Enter it here to see your discount before paying.</p><div className="coupon-entry"><input aria-label="Coupon code" placeholder="Enter code" value={offer} onChange={e=>{setOffer(e.target.value.toUpperCase());field('coupon','')}}/><button type="button" className="button" disabled={!offer.trim()||!form.zoneId} onClick={()=>field('coupon',offer.trim())}>Apply</button></div>{!form.zoneId&&<small>Select a delivery area to apply your code.</small>}{form.coupon&&currentQuote&&<p>Code applied: −{money(currentQuote.discount)}</p>}</fieldset>
               <h2>How would you like to order?</h2>
               <label className="payment-option">
                 <input
@@ -1270,10 +1223,9 @@ function Checkout() {
                 <Link to="/policy/terms">store terms</Link>.
               </label>
               <ErrorBox>{error}</ErrorBox>
-              <Button disabled={busy}>
-                {busy ? "Checking…" : "Review order"}
-              </Button>
+              <ErrorBox>{quoteError}</ErrorBox><Button disabled={busy||!currentQuote}>{busy?'Preparing your order…':form.channel==='paystack'?'Checkout with Paystack ↗':'Place WhatsApp order'}</Button>
             </div>
+            <div className="mobile-total" aria-live="polite"><span>Order total</span><b>{currentQuote?money(currentQuote.total):"Choose delivery area"}</b></div>
             <aside className="summary">
               <p className="eyebrow">YOUR SELECTION</p>
               {cart.map((x) => (
@@ -1283,47 +1235,7 @@ function Checkout() {
                   </span>
                 </div>
               ))}
-              {quote ? (
-                <>
-                  <div className="summary-line">
-                    <span>Items</span>
-                    <b>{money(quote.subtotal)}</b>
-                  </div>
-                  <div className="summary-line">
-                    <span>Discount</span>
-                    <b>−{money(quote.discount)}</b>
-                  </div>
-                  <div className="summary-line">
-                    <span>Delivery</span>
-                    <b>{money(quote.delivery)}</b>
-                  </div>
-                  <div className="summary-total">
-                    <span>Total</span>
-                    <b>{money(quote.total)}</b>
-                  </div>
-                  <p>
-                    Stock is reserved for 30 minutes when you place the order.
-                  </p>
-                  <button
-                    className="button"
-                    type="button"
-                    disabled={busy}
-                    onClick={place}
-                  >
-                    {busy
-                      ? "Saving order…"
-                      : form.channel === "whatsapp"
-                        ? "Save order & continue"
-                        : "Place order & pay"}
-                    <ArrowRight size={17} />
-                  </button>
-                </>
-              ) : (
-                <p>
-                  Complete your details and review the order to see the
-                  confirmed total.
-                </p>
-              )}
+              <div aria-live="polite"><div className="summary-line"><span>Items</span><b>{money(currentQuote?.subtotal??cart.reduce((n,x)=>n+x.price*x.qty,0))}</b></div><div className="summary-line"><span>Delivery</span><b>{currentQuote?money(currentQuote.delivery):'Select area'}</b></div>{!!currentQuote?.discount&&<div className="summary-line"><span>Coupon discount</span><b>−{money(currentQuote.discount)}</b></div>}<div className="summary-total"><span>Total</span><b>{currentQuote?money(currentQuote.total):'Awaiting quote'}</b></div></div>
             </aside>
           </form>
         )}
@@ -1339,7 +1251,15 @@ function Account() {
     [orders, setOrders] = useState([]);
   const [params] = useSearchParams();
   useEffect(() => {
-    if (user) api("/account/orders").then(setOrders);
+    let alive=true;
+    if(user)(async()=>{
+      const claims=Object.keys(localStorage).filter(k=>k.startsWith('lp_order_')).map(k=>({ref:k.slice(9),token:localStorage.getItem(k)})).filter(x=>/^[0-9a-f]{64}$/.test(x.token));
+      for(let i=0;i<claims.length;i+=100)await api('/account/link-device',{method:'POST',body:{claims:claims.slice(i,i+100)}});
+      const t=new URLSearchParams(location.hash.slice(1)).get('claim');
+      if(t){await api('/account/confirm-link',{method:'POST',body:{token:t}});history.replaceState(null,'','/account');}
+      const d=await api('/account/orders');if(alive)setOrders(d);
+    })().catch(e=>alive&&setError(e.message));else setOrders([]);
+    return()=>{alive=false};
   }, [user]);
   const reset = params.get("reset");
   const submit = async (e) => {
@@ -1400,12 +1320,13 @@ function Account() {
                 Sign out <LogOut size={16} />
               </button>
             </div>
-            {["owner", "manager", "staff"].includes(user.role) && (
-              <Link className="button" to="/admin">
+            {["developer","owner", "manager", "staff"].includes(user.role) && (
+              <Link className="button" to={user.role==="developer"?"/developer":"/admin"}>
                 Open store dashboard <ArrowUpRight size={16} />
               </Link>
             )}
-            <h2 className="mt">Your orders</h2>
+            <div className="account-overview"><div><small>Order history</small><strong>{orders.length} orders</strong></div><div><small>Fully paid orders</small><strong>{money(orders.filter(o=>o.payment_status==='paid').reduce((a,o)=>a+o.total,0))}</strong></div></div>
+            <h2 className="mt">Your orders</h2><ErrorBox>{error}</ErrorBox><p>Ordered as a guest on another device?</p><button className="button outline" onClick={async()=>{try{await api('/account/email-link',{method:'POST'});notify('Check your inbox for a secure link.')}catch(e){setError(e.message)}}}>Email me a link to recover past orders</button>
             {orders.length ? (
               orders.map((o) => (
                 <Link
@@ -1661,6 +1582,9 @@ function Track() {
       setBusy(false);
     }
   };
+  const verifiedCallback=useRef('');
+  useEffect(()=>{const payment=params.get('reference')||params.get('trxref');if(ref&&payment&&verifiedCallback.current!==payment){verifiedCallback.current=payment;verify();}},[ref,params]);
+  useEffect(()=>{const check=()=>{if(ref&&!document.hidden)load()};window.addEventListener('focus',check);return()=>window.removeEventListener('focus',check)},[ref,user]);
   return (
     <main>
       <Banner page="track" compact />
@@ -1784,16 +1708,16 @@ function Track() {
                     className="button outline"
                     disabled={busy}
                     onClick={async () => {
-                      setBusy(true);
+                      const tab=window.open('about:blank','_blank');if(!tab){setError('Allow a payment tab, then try again.');return}tab.opener=null;setBusy(true);
                       try {
                         const p = await api("/orders/" + ref + "/pay", {
                           method: "POST",
                           orderToken:
                             access || localStorage.getItem("lp_order_" + ref),
                         });
-                        window.location.assign(p.url);
+                        tab.location.replace(p.url);setBusy(false);
                       } catch (e) {
-                        setError(e.message);
+                        tab.close();setError(e.message);
                         setBusy(false);
                       }
                     }}
@@ -1851,7 +1775,7 @@ function Contact() {
         </div>
         <div className="form-panel">
           <h2>Find your plug.</h2>
-          <p>WhatsApp: +{settings.whatsapp}</p>
+          
           {settings.email && (
             <p>
               <a href={"mailto:" + settings.email}>{settings.email}</a>
@@ -1908,7 +1832,7 @@ function AgeGate() {
         aria-modal="true"
         aria-labelledby="age-title"
       >
-        <Wine size={34} />
+        <img className="age-crest" src="/media/identity/crest.webp" alt=""/>
         <p className="eyebrow">LIQUOR PLUG</p>
         <h1 id="age-title">
           Good taste.
@@ -1926,7 +1850,7 @@ function AgeGate() {
               className="button cream"
               onClick={() => {
                 localStorage.setItem("lp_adult", "yes");
-                setOk(true);
+                window.dispatchEvent(new Event('lp:adult'));setOk(true);
               }}
             >
               I am 18 or older <ArrowRight size={17} />
@@ -1976,7 +1900,7 @@ function Footer() {
         <div>
           <h3>Keep good company</h3>
           <a href={"https://wa.me/" + settings.whatsapp}>
-            +{settings.whatsapp}
+            Message us on WhatsApp
           </a>
           {settings.email && (
             <a href={"mailto:" + settings.email}>{settings.email}</a>
@@ -1991,6 +1915,7 @@ function Footer() {
         </span>
         <span>Secure payments with Paystack · Built for good company</span>
       </div>
+      <img className="footer-wordmark" src={settings.logo||"/media/identity/wordmark.webp"} alt={settings.brand}/>
     </footer>
   );
 }

@@ -28,3 +28,12 @@ New checks cover stable 20-product pages, invalid pagination, social/footer/edit
 ## Deployment acceptance
 
 Follow UPDATE-GUIDE.md. Confirm login on the exact configured PUBLIC_URL, open Admin → System status, upload one image, publish a banner/social change, set serviceable delivery fees, and create a test order. Verify the same WhatsApp order reference in the dashboard without treating a prefilled message as proof it was sent or paid. Complete a Paystack test-mode transaction and email delivery check before taking live payments. Check PWA installation and mobile scrolling on your customers' actual devices.
+
+## December 2026 update
+
+- Vite production build completed.
+- SQLite: 55 tests passed. PostgreSQL compatibility: 45 tests passed, with the SQLite-only backup test skipped.
+- Browser checks covered 320, 375, 768 and 1280 px; inline search, 18 logos, cart, checkout, customer account and developer sign-in.
+- Tested the Paystack new tab and verified callback using a local provider fixture, including a fixed coupon and a delivery fee. No live charge was made.
+- Verified all bundled product and collection image paths. The coverage CSV identifies unresolved photos.
+- Production SMTP delivery and installation on a physical iPad are deployment checks.

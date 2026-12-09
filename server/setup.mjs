@@ -1,3 +1,4 @@
+import {applyMedia} from './media-upgrade.mjs';
 import { readFile } from "node:fs/promises";
 import { randomUUID } from "node:crypto";
 import bcrypt from "bcryptjs";
@@ -27,6 +28,21 @@ export async function migrate(db) {
     [Date.now()],
   );
   await upgradeStore(db);
+  if (!(await db.one("SELECT version FROM migrations WHERE version=3"))) {
+    await db.query("ALTER TABLE coupons ADD COLUMN min_qty INTEGER NOT NULL DEFAULT 0");
+    await db.query("ALTER TABLE coupons ADD COLUMN category TEXT NOT NULL DEFAULT ''");
+    await db.query("ALTER TABLE orders ADD COLUMN sales_archived INTEGER NOT NULL DEFAULT 0");
+    for(const row of await db.all("SELECT id,data FROM content WHERE id IN ('draft','published')")){
+      const s=JSON.parse(row.data);if(!s.logo)s.logo=defaults.logo;if(s.primary?.toLowerCase()==='#4e0707')s.primary=defaults.primary;
+      await db.query("UPDATE content SET data=? WHERE id=?",[JSON.stringify(s),row.id]);
+    }
+    await db.query("INSERT INTO migrations(version,applied_at) VALUES(3,?)",[Date.now()]);
+  }
+  await applyMedia(db);
+  // Only the configured founding owner's existing account is eligible for the private workspace.
+  if(process.env.OWNER_EMAIL && !(await db.one("SELECT id FROM users WHERE role='developer' LIMIT 1")))
+    await db.query("UPDATE users SET role='developer' WHERE email=? AND role='owner'",[process.env.OWNER_EMAIL.trim().toLowerCase()]);
+
   });
 }
 export async function seed(
@@ -108,9 +124,9 @@ export async function seed(
           [
             randomUUID(),
             ownerEmail.toLowerCase(),
-            "Store Owner",
+            "Store Developer",
             await bcrypt.hash(ownerPassword, 12),
-            "owner",
+            "developer",
             Date.now(),
           ],
         );

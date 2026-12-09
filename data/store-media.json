@@ -1,0 +1,1932 @@
+{
+ "products": {
+  "casamigos-reposado-tequila-70cl": {
+   "image": "/media/cutouts/casamigos-reposado-tequila-70cl.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://winehousenigeria.com/product/casamigos-blanco/",
+   "title": "Casamigos Reposado"
+  },
+  "patron-cafe-xo-tequila-750ml": {
+   "image": "/media/cutouts/patron-cafe-xo-tequila-750ml.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.delmesaliquor.com/products/patron-xo-cafe",
+   "title": "Patron XO Cafe"
+  },
+  "cincoro-reposado-tequila": {
+   "image": "/media/cutouts/cincoro-reposado-tequila.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.delmesaliquor.com/products/cincoro-reposado-tequila",
+   "title": "Cincoro Reposado Tequila"
+  },
+  "cazcabel-reposado-tequila": {
+   "image": "/media/cutouts/cazcabel-reposado-tequila.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.thebottleclub.com/products/cazcabel-tequila-reposado-70-cl",
+   "title": "Cazcabel Tequila Reposado, 70 cl"
+  },
+  "famous-grouse-whisky-20cl": {
+   "image": "/media/cutouts/famous-grouse-whisky-20cl.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.thebottleclub.com/products/famous-grouse-whiskey-1l",
+   "title": "The Famous Grouse Whisky, 1 L"
+  },
+  "famous-grouse-whiskey-35cl": {
+   "image": "/media/cutouts/famous-grouse-whiskey-35cl.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.thebottleclub.com/products/famous-grouse-whiskey-1l",
+   "title": "The Famous Grouse Whisky, 1 L"
+  },
+  "casa-maestri-anejo-tequila": {
+   "image": "/media/cutouts/casa-maestri-anejo-tequila.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.delmesaliquor.com/products/casa-maestri-anejo-tequila",
+   "title": "Casa Maestri Anejo Tequila"
+  },
+  "wild-turkey-81-whiskey": {
+   "image": "/media/cutouts/wild-turkey-81-whiskey.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.thebottleclub.com/products/wild-turkey-81-whiskey",
+   "title": "Wild Turkey 81 Whiskey, 70 cl"
+  },
+  "famous-grouse-whisky": {
+   "image": "/media/cutouts/famous-grouse-whisky.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.thebottleclub.com/products/famous-grouse-whiskey-1l",
+   "title": "The Famous Grouse Whisky, 1 L"
+  },
+  "apothic-red-red-wine-70cl": {
+   "image": "/media/cutouts/apothic-red-red-wine-70cl.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://winehousenigeria.com/product/apothic-red/",
+   "title": "Apothic Red"
+  },
+  "padre-azul-anejo-tequila-1-75l": {
+   "image": "/media/cutouts/padre-azul-anejo-tequila-1-75l.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.delmesaliquor.com/products/padre-azul-anejo-tequila",
+   "title": "Padre Azul Anejo Tequila"
+  },
+  "padre-azul-reposado-tequila-1-75l": {
+   "image": "/media/cutouts/padre-azul-reposado-tequila-1-75l.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.delmesaliquor.com/products/padre-azul-reposado-tequila",
+   "title": "Padre Azul Reposado Tequila"
+  },
+  "padre-azul-reposado-tequila": {
+   "image": "/media/cutouts/padre-azul-reposado-tequila.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.delmesaliquor.com/products/padre-azul-reposado-tequila",
+   "title": "Padre Azul Reposado Tequila"
+  },
+  "padre-azul-anejo-tequila": {
+   "image": "/media/cutouts/padre-azul-anejo-tequila.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.delmesaliquor.com/products/padre-azul-anejo-tequila",
+   "title": "Padre Azul Anejo Tequila"
+  },
+  "absolut-watermelon-vodka": {
+   "image": "/media/cutouts/absolut-watermelon-vodka.webp",
+   "previous": "/media/catalogue/absolut-watermelon.jpg",
+   "source": "Supplied catalogue",
+   "title": ""
+  },
+  "jack-daniels-20cl": {
+   "image": "/media/cutouts/jack-daniels-20cl.webp",
+   "previous": "/media/catalogue/jack-daniels-old-no7.png",
+   "source": "Supplied catalogue",
+   "title": ""
+  },
+  "jack-daniels-37-5cl": {
+   "image": "/media/cutouts/jack-daniels-37-5cl.webp",
+   "previous": "/media/catalogue/jack-daniels-old-no7.png",
+   "source": "Supplied catalogue",
+   "title": ""
+  },
+  "best-whiskey-20cl": {
+   "image": "/media/cutouts/best-whiskey-20cl.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://mainframesdrinks.com/product/best-whisky/",
+   "title": "Best Whisky"
+  },
+  "best-vodka-75cl": {
+   "image": "/media/cutouts/best-vodka-75cl.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://mainframesdrinks.com/product/best-whisky/",
+   "title": "Best Whisky"
+  },
+  "amarula-cream-cream-liqueur-37-5cl": {
+   "image": "/media/cutouts/amarula-cream-cream-liqueur-37-5cl.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.delmesaliquor.com/products/amarula",
+   "title": "Amarula Cream Liqueur"
+  },
+  "absolut-vodka-20cl": {
+   "image": "/media/cutouts/absolut-vodka-20cl.webp",
+   "previous": "/media/catalogue/absolut-original.jpeg",
+   "source": "Supplied catalogue",
+   "title": ""
+  },
+  "dornfelder-wine": {
+   "image": "/media/cutouts/dornfelder-wine.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://sethwinery.com.ng/product/dornfelder/",
+   "title": "Dornfelder"
+  },
+  "highland-park-18-years-old-whiskey": {
+   "image": "/media/cutouts/highland-park-18-years-old-whiskey.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.delmesaliquor.com/products/highland-park-18-year-old-single-malt-scotch-whisky",
+   "title": "Highland Park 18 Year Old Single Malt Scotch Whisky"
+  },
+  "highland-park-15-years-old-viking-heart": {
+   "image": "/media/cutouts/highland-park-15-years-old-viking-heart.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.delmesaliquor.com/products/highland-park-viking-heart-15-year-old-scotch-whisky",
+   "title": "Highland Park Viking Heart 15 Year Old Scotch Whisky"
+  },
+  "highland-park-12-years-old-whiskey": {
+   "image": "/media/cutouts/highland-park-12-years-old-whiskey.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.delmesaliquor.com/products/highland-park-12-year-single-malt-scotch-whisky",
+   "title": "Highland Park 12 Year Old Single Malt Scotch Whisky"
+  },
+  "woodford-reserve-bourbon": {
+   "image": "/media/cutouts/woodford-reserve-bourbon.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.delmesaliquor.com/products/woodford-reserve-bourbon-whiskey",
+   "title": "Woodford Reserve Bourbon Whiskey"
+  },
+  "glenlivet-15-years-single-malt-scotch-whisky-70cl": {
+   "image": "/media/cutouts/glenlivet-15-years-single-malt-scotch-whisky-70cl.webp",
+   "previous": "/media/catalogue/glenlivet-15.png",
+   "source": "Supplied catalogue",
+   "title": ""
+  },
+  "glenlivet-18-years": {
+   "image": "/media/cutouts/glenlivet-18-years.webp",
+   "previous": "/media/catalogue/glenlivet-18.png",
+   "source": "Supplied catalogue",
+   "title": ""
+  },
+  "glenlivet-12-years": {
+   "image": "/media/cutouts/glenlivet-12-years.webp",
+   "previous": "/media/catalogue/glenlivet-12.png",
+   "source": "Supplied catalogue",
+   "title": ""
+  },
+  "volcan-de-mi-tierra-cristalino-tequila-anejo": {
+   "image": "/media/cutouts/volcan-de-mi-tierra-cristalino-tequila-anejo.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.delmesaliquor.com/products/volcan-de-mi-tierra-anejo-cristalino-tequila",
+   "title": "Volca\u0301n De Mi Tierra An\u0303ejo Cristalino Tequila"
+  },
+  "camino-gold-tequila": {
+   "image": "/media/cutouts/camino-gold-tequila.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://spirits.ng/product/camino-gold-bottle/",
+   "title": "Camino Gold Bottle"
+  },
+  "thomas-barton-bordeaux": {
+   "image": "/media/cutouts/thomas-barton-bordeaux.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://spirits.ng/product/thomas-barton-bordeaux-bottle/",
+   "title": "Thomas Barton Bordeaux Bottle"
+  },
+  "teeling-single-grain-irish-whiskey": {
+   "image": "/media/cutouts/teeling-single-grain-irish-whiskey.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.delmesaliquor.com/products/teeling-single-grain-irish-whiskey",
+   "title": "Teeling Single Grain Irish Whiskey"
+  },
+  "gin-mare-mediterranean-gin": {
+   "image": "/media/cutouts/gin-mare-mediterranean-gin.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.delmesaliquor.com/products/gin-mare-mediterranean-gin",
+   "title": "Gin Mare Mediterranean Gin"
+  },
+  "jj-corry-the-gael-irish-whiskey-whiskey-700ml": {
+   "image": "/media/cutouts/jj-corry-the-gael-irish-whiskey-whiskey-700ml.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.delmesaliquor.com/products/jj-corry-the-gael-irish-whiskey",
+   "title": "JJ Corry The Gael Irish Whiskey"
+  },
+  "818-anejo-tequila": {
+   "image": "/media/cutouts/818-anejo-tequila.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.delmesaliquor.com/products/818-anejo-tequila",
+   "title": "818 Anejo Tequila"
+  },
+  "818-blanco-tequila": {
+   "image": "/media/cutouts/818-blanco-tequila.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.delmesaliquor.com/products/818-tequila-blanco",
+   "title": "818 Tequila Blanco"
+  },
+  "818-reposado-tequila": {
+   "image": "/media/cutouts/818-reposado-tequila.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.delmesaliquor.com/products/818-tequila-reposado",
+   "title": "818 Tequila Reposado"
+  },
+  "jose-cuervo-silver-tequila": {
+   "image": "/media/cutouts/jose-cuervo-silver-tequila.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.thebottleclub.com/products/jose-cuervo-silver",
+   "title": "Jose Cuervo Silver Tequila, 70 cl"
+  },
+  "jose-cuervo-gold-tequila": {
+   "image": "/media/cutouts/jose-cuervo-gold-tequila.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.thebottleclub.com/products/jose-cuervo-gold",
+   "title": "Jose Cuervo Gold Tequila, 70 cl"
+  },
+  "four-cousins-dry-red": {
+   "image": "/media/cutouts/four-cousins-dry-red.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://spirits.ng/product/four-cousins-dry-red-bottle/",
+   "title": "Four Cousins Dry Red Bottle"
+  },
+  "volcan-de-mi-tierra-tequila-blanco": {
+   "image": "/media/cutouts/volcan-de-mi-tierra-tequila-blanco.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.delmesaliquor.com/products/volcan-de-mi-tierra-blanco-tequila",
+   "title": "Volca\u0301n De Mi Tierra Blanco Tequila"
+  },
+  "casamigos-reposado-tequila-1-litre": {
+   "image": "/media/cutouts/casamigos-reposado-tequila-1-litre.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://winehousenigeria.com/product/casamigos-blanco/",
+   "title": "Casamigos Reposado"
+  },
+  "casamigos-anejo-tequila-1-litre": {
+   "image": "/media/cutouts/casamigos-anejo-tequila-1-litre.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.delmesaliquor.com/products/casamigos-tequila-anejo",
+   "title": "Casamigos Tequila Anejo"
+  },
+  "casamigos-blanco-tequila-1-litre": {
+   "image": "/media/cutouts/casamigos-blanco-tequila-1-litre.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.delmesaliquor.com/products/casamigos-tequila-blanco",
+   "title": "Casamigos Tequila Blanco"
+  },
+  "sierra-cafe-tequila": {
+   "image": "/media/cutouts/sierra-cafe-tequila.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://winehousenigeria.com/product/sierra-cafe/",
+   "title": "Sierra Caf\u00e9"
+  },
+  "remy-martin-1738-accord-royal-cognac": {
+   "image": "/media/cutouts/remy-martin-1738-accord-royal-cognac.webp",
+   "previous": "/media/catalogue/remy-1738.png",
+   "source": "Supplied catalogue",
+   "title": ""
+  },
+  "patron-reposado-tequila": {
+   "image": "/media/cutouts/patron-reposado-tequila.webp",
+   "previous": "/media/catalogue/patron-reposado.png",
+   "source": "Supplied catalogue",
+   "title": ""
+  },
+  "mijenta-tequila-blanco": {
+   "image": "/media/cutouts/mijenta-tequila-blanco.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.delmesaliquor.com/products/mijenta-blanco-tequila",
+   "title": "Mijenta Blanco Tequila"
+  },
+  "mijenta-tequila-reposado": {
+   "image": "/media/cutouts/mijenta-tequila-reposado.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.delmesaliquor.com/products/mijenta-reposado-tequila",
+   "title": "Mijenta Reposado Tequila"
+  },
+  "the-macallan-double-cask-12-years-old": {
+   "image": "/media/cutouts/the-macallan-double-cask-12-years-old.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.delmesaliquor.com/products/the-macallan-double-cask-12-year-old-scotch-whisky",
+   "title": "The Macallan Double Cask 12 Year Old Scotch Whisky"
+  },
+  "courvoisier-vs-cognac": {
+   "image": "/media/cutouts/courvoisier-vs-cognac.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.thebottleclub.com/products/courvoisier-vs-1-litre",
+   "title": "Courvoisier VS Cognac, 1 L"
+  },
+  "casamigos-reposado-tequila-mini": {
+   "image": "/media/cutouts/casamigos-reposado-tequila-mini.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://winehousenigeria.com/product/casamigos-blanco/",
+   "title": "Casamigos Reposado"
+  },
+  "casamigos-blanco-tequila-mini": {
+   "image": "/media/cutouts/casamigos-blanco-tequila-mini.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.delmesaliquor.com/products/casamigos-tequila-blanco",
+   "title": "Casamigos Tequila Blanco"
+  },
+  "casa-maestri-reposado-tequila": {
+   "image": "/media/cutouts/casa-maestri-reposado-tequila.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.delmesaliquor.com/products/casa-maestri-reposado-tequila",
+   "title": "Casa Maestri Reposado Tequila"
+  },
+  "bacardi-carta-oro-gold-rum": {
+   "image": "/media/cutouts/bacardi-carta-oro-gold-rum.webp",
+   "previous": "/media/catalogue/bacardi-oro.png",
+   "source": "Supplied catalogue",
+   "title": ""
+  },
+  "glenmorangie-signet-single-malt-whisky": {
+   "image": "/media/cutouts/glenmorangie-signet-single-malt-whisky.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.delmesaliquor.com/products/glenmorangie-signet-scotch-whisky",
+   "title": "Glenmorangie Signet Scotch Whisky"
+  },
+  "glenmorangie-18-year-old-whisky": {
+   "image": "/media/cutouts/glenmorangie-18-year-old-whisky.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.thebottleclub.com/products/glenmorangie-18yo",
+   "title": "Glenmorangie 18 Year Old Whisky, 70 cl"
+  },
+  "glenmorangie-original-10-years-whisky": {
+   "image": "/media/cutouts/glenmorangie-original-10-years-whisky.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.thebottleclub.com/products/glenmorangie-original-10-year-old-whisky-35-cl",
+   "title": "Glenmorangie Original 10 Year Old Whisky, 35 cl"
+  },
+  "hollandia-yoghurt-1l": {
+   "image": "/media/cutouts/hollandia-yoghurt-1l.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://sethwinery.com.ng/product/hollandia-yoghurt/",
+   "title": "Hollandia Yoghurt"
+  },
+  "whitley-neill-limited-edition-watermelon-and-kiwi-gin": {
+   "image": "/media/cutouts/whitley-neill-limited-edition-watermelon-and-kiwi-gin.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.thebottleclub.com/products/whitley-neill-limited-edition-watermen-kiwi-gin-70-cl",
+   "title": "Whitley Neill Limited Edition Watermelon & Kiwi Gin, 70 cl"
+  },
+  "johnnie-walker-18-years-whisky": {
+   "image": "/media/cutouts/johnnie-walker-18-years-whisky.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.delmesaliquor.com/products/johnnie-walker-18-year-old-scotch-whisky",
+   "title": "Johnnie Walker 18 Year Old Scotch Whisky"
+  },
+  "johnnie-walker-green-label": {
+   "image": "/media/cutouts/johnnie-walker-green-label.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.delmesaliquor.com/products/johnnie-walker-green-label-scotch-whisky",
+   "title": "Johnnie Walker Green Label Scotch Whisky"
+  },
+  "amabile-di-rosa-sweet-red-wine": {
+   "image": "/media/cutouts/amabile-di-rosa-sweet-red-wine.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://winehousenigeria.com/product/amabile-di-rosa-sweet-red/",
+   "title": "Amabile Di Rosa Sweet Red"
+  },
+  "amabile-di-rosa-sweet-rose-wine": {
+   "image": "/media/cutouts/amabile-di-rosa-sweet-rose-wine.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://winehousenigeria.com/product/amabile-di-rosa-sweet-rose/",
+   "title": "Amabile Di Rosa Sweet Ros\u00e9"
+  },
+  "carlo-rossi-sweet-red-wine": {
+   "image": "/media/cutouts/carlo-rossi-sweet-red-wine.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://winehousenigeria.com/product/carlo-rossi-sweet-red/",
+   "title": "Carlo Rossi Sweet Red"
+  },
+  "martell-lor-de-jean": {
+   "image": "/media/cutouts/martell-lor-de-jean.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.delmesaliquor.com/products/martell-l-or-de-jean-martell",
+   "title": "Martell L\u2019Or de Jean Martell"
+  },
+  "remy-martin-xo": {
+   "image": "/media/cutouts/remy-martin-xo.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://spirits.ng/product/remy-martin-xo-bottle/",
+   "title": "Remy Martin Xo Bottle"
+  },
+  "don-julio-anejo-tequila": {
+   "image": "/media/cutouts/don-julio-anejo-tequila.webp",
+   "previous": "/media/catalogue/don-julio-anejo.jpg",
+   "source": "Supplied catalogue",
+   "title": ""
+  },
+  "angostura-aromatic-bitters": {
+   "image": "/media/cutouts/angostura-aromatic-bitters.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.delmesaliquor.com/products/angostura-aromatic-bitters",
+   "title": "Angostura Aromatic Bitters"
+  },
+  "casamigos-mezcal-tequila": {
+   "image": "/media/cutouts/casamigos-mezcal-tequila.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.delmesaliquor.com/products/casamigos-tequila-mezcal",
+   "title": "Casamigos Tequila Mezcal"
+  },
+  "casamigos-blanco-tequila": {
+   "image": "/media/cutouts/casamigos-blanco-tequila.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.delmesaliquor.com/products/casamigos-tequila-blanco",
+   "title": "Casamigos Tequila Blanco"
+  },
+  "sierra-spiced-tequila": {
+   "image": "/media/cutouts/sierra-spiced-tequila.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.thebottleclub.com/products/sierra-spiced-tequila-50-cl",
+   "title": "Sierra Spiced Tequila, 50 cl"
+  },
+  "stumbras-centenary-vodka": {
+   "image": "/media/cutouts/stumbras-centenary-vodka.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://spirits.ng/product/stumbras-centenary-70cl-bottle/",
+   "title": "Stumbras Centenary 70Cl Bottle"
+  },
+  "sierra-reposado-tequila": {
+   "image": "/media/cutouts/sierra-reposado-tequila.webp",
+   "previous": "/media/catalogue/sierra-reposado.png",
+   "source": "Supplied catalogue",
+   "title": ""
+  },
+  "voitis-single-malt-whisky": {
+   "image": "/media/cutouts/voitis-single-malt-whisky.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://winehousenigeria.com/product/voitis-single-malt-whiskey/",
+   "title": "VOITIS Single Malt Whiskey"
+  },
+  "whitley-neill-quince-gin-blood-orange": {
+   "image": "/media/cutouts/whitley-neill-quince-gin-blood-orange.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.thebottleclub.com/products/whitley-neill-quince-gin",
+   "title": "Whitley Neill Quince Gin, 70 cl"
+  },
+  "whitley-neill-quince-gin-pink-grapefruit": {
+   "image": "/media/cutouts/whitley-neill-quince-gin-pink-grapefruit.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.thebottleclub.com/products/whitley-neill-quince-gin",
+   "title": "Whitley Neill Quince Gin, 70 cl"
+  },
+  "whitley-neill-quince-gin": {
+   "image": "/media/cutouts/whitley-neill-quince-gin.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.thebottleclub.com/products/whitley-neill-quince-gin",
+   "title": "Whitley Neill Quince Gin, 70 cl"
+  },
+  "bacardi-spice-rum-70cl": {
+   "image": "/media/cutouts/bacardi-spice-rum-70cl.webp",
+   "previous": "/media/catalogue/bacardi-spiced.png",
+   "source": "Supplied catalogue",
+   "title": ""
+  },
+  "silk-spice-red-wine": {
+   "image": "/media/cutouts/silk-spice-red-wine.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://winehousenigeria.com/product/silk-spice-red-wine/",
+   "title": "Silk &#038; Spice Red Wine"
+  },
+  "clase-azul-mezcal-durango-tequila": {
+   "image": "/media/cutouts/clase-azul-mezcal-durango-tequila.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.thebottleclub.com/products/clase-azul-mezcal-durango-70-cl",
+   "title": "Clase Azul Durango Mezcal, 70 cl"
+  },
+  "teeling-single-malt-irish-whiskey": {
+   "image": "/media/cutouts/teeling-single-malt-irish-whiskey.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.delmesaliquor.com/products/teeling-single-malt-irish-whiskey",
+   "title": "Teeling Single Malt Irish Whiskey"
+  },
+  "armand-de-brignac-brut-rose": {
+   "image": "/media/cutouts/armand-de-brignac-brut-rose.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.delmesaliquor.com/products/armand-de-brignac-brut-rose",
+   "title": "Armand de Brignac Ace of Spades Brut Rose"
+  },
+  "armand-de-brignac-brut-gold": {
+   "image": "/media/cutouts/armand-de-brignac-brut-gold.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.delmesaliquor.com/products/armand-de-brignac-brut-champagne",
+   "title": "Armand de Brignac Ace of Spades Brut Champagne Gold"
+  },
+  "sierra-tropical-chilli-tequila-70cl": {
+   "image": "/media/cutouts/sierra-tropical-chilli-tequila-70cl.webp",
+   "previous": "/media/catalogue/sierra-tropical-chilli.png",
+   "source": "Supplied catalogue",
+   "title": ""
+  },
+  "don-julio-reposado-tequila": {
+   "image": "/media/cutouts/don-julio-reposado-tequila.webp",
+   "previous": "/media/catalogue/don-julio-reposado.jpg",
+   "source": "Supplied catalogue",
+   "title": ""
+  },
+  "don-julio-tequila-blanco": {
+   "image": "/media/cutouts/don-julio-tequila-blanco.webp",
+   "previous": "/media/catalogue/don-julio-blanco.jpg",
+   "source": "Supplied catalogue",
+   "title": ""
+  },
+  "action-bitters-bitters-70cl": {
+   "image": "/media/cutouts/action-bitters-bitters-70cl.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://sethwinery.com.ng/product/action-bitters/",
+   "title": "Action Bitters"
+  },
+  "guinness-extra-stout-beer": {
+   "image": "/media/cutouts/guinness-extra-stout-beer.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://sethwinery.com.ng/product/guinness-extra-stout/",
+   "title": "Guinness Extra Stout"
+  },
+  "heineken-beer-33cl": {
+   "image": "/media/cutouts/heineken-beer-33cl.webp",
+   "previous": "/media/catalogue/heineken-original.png",
+   "source": "Supplied catalogue",
+   "title": ""
+  },
+  "budweiser": {
+   "image": "/media/cutouts/budweiser.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://sethwinery.com.ng/product/budweiser/",
+   "title": "Budweiser"
+  },
+  "trophy-lager-beer-500ml": {
+   "image": "/media/cutouts/trophy-lager-beer-500ml.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://sethwinery.com.ng/product/trophy-lager/",
+   "title": "Trophy Lager"
+  },
+  "aznauri-cherry-sweet-red": {
+   "image": "/media/cutouts/aznauri-cherry-sweet-red.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://winehousenigeria.com/product/aznauri-cherry-sweet-red-wine/",
+   "title": "Aznauri Cherry Sweet Red Wine"
+  },
+  "sheep-dog-peanut-butter-whiskey-liqueur-35-70cl": {
+   "image": "/media/cutouts/sheep-dog-peanut-butter-whiskey-liqueur-35-70cl.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.delmesaliquor.com/products/sheep-dog-peanut-butter-whiskey",
+   "title": "Sheep Dog Peanut Butter Whiskey"
+  },
+  "calypso-coconut-liqueur": {
+   "image": "/media/cutouts/calypso-coconut-liqueur.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://chomart.com/product/calypso-coconut-liqueur-B8LG7",
+   "title": "Calypso Coconut Liqueur"
+  },
+  "patron-anejo-tequila": {
+   "image": "/media/cutouts/patron-anejo-tequila.webp",
+   "previous": "/media/catalogue/patron-anejo.png",
+   "source": "Supplied catalogue",
+   "title": ""
+  },
+  "patron-silver-tequila": {
+   "image": "/media/cutouts/patron-silver-tequila.webp",
+   "previous": "/media/catalogue/patron-silver.png",
+   "source": "Supplied catalogue",
+   "title": ""
+  },
+  "don-julio-1942-anejo": {
+   "image": "/media/cutouts/don-julio-1942-anejo.webp",
+   "previous": "/media/catalogue/don-julio-1942.jpg",
+   "source": "Supplied catalogue",
+   "title": ""
+  },
+  "singleton-12-years": {
+   "image": "/media/cutouts/singleton-12-years.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://winehousenigeria.com/product/the-singleton-12-years-old/",
+   "title": "The Singleton 12 Years Old"
+  },
+  "jim-beam-honey": {
+   "image": "/media/cutouts/jim-beam-honey.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.delmesaliquor.com/products/jim-beam-honey",
+   "title": "Jim Beam Honey"
+  },
+  "veuve-clicquot-rich-champagne": {
+   "image": "/media/cutouts/veuve-clicquot-rich-champagne.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://winehousenigeria.com/product/veuve-clicquot-rich/",
+   "title": "Veuve Clicquot Rich"
+  },
+  "veuve-clicquot-rose": {
+   "image": "/media/cutouts/veuve-clicquot-rose.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.delmesaliquor.com/products/veuve-clicquot-rose-champagne",
+   "title": "Veuve Clicquot Ros\u00e9 Champagne"
+  },
+  "patron-cafe-xo": {
+   "image": "/media/cutouts/patron-cafe-xo.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.delmesaliquor.com/products/patron-xo-cafe",
+   "title": "Patron XO Cafe"
+  },
+  "courvoisier-vsop": {
+   "image": "/media/cutouts/courvoisier-vsop.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.thebottleclub.com/products/courvoisier-vsop-cognac-35-cl",
+   "title": "Courvoisier VSOP Cognac, 35 cl"
+  },
+  "dead-mans-fingers-coconut-rum": {
+   "image": "/media/cutouts/dead-mans-fingers-coconut-rum.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.thebottleclub.com/products/dead-man-s-fingers-coconut-rum-70cl",
+   "title": "Dead Man\u2019s Fingers Coconut Rum, 70 cl"
+  },
+  "dead-mans-fingers-spiced-rum": {
+   "image": "/media/cutouts/dead-mans-fingers-spiced-rum.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.thebottleclub.com/products/dead-man-s-fingers-spiced-rum",
+   "title": "Dead Man\u2019s Fingers Spiced Rum, 70 cl"
+  },
+  "hennessy-paradis": {
+   "image": "/media/cutouts/hennessy-paradis.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.delmesaliquor.com/products/hennessy-paradis-cognac",
+   "title": "Hennessy Paradis Cognac"
+  },
+  "la-fiole-du-pape": {
+   "image": "/media/cutouts/la-fiole-du-pape.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://winehousenigeria.com/product/la-fiole-du-pape/",
+   "title": "La Fiole Du Pape"
+  },
+  "macallan-double-cask-15-years": {
+   "image": "/media/cutouts/macallan-double-cask-15-years.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.delmesaliquor.com/products/the-macallan-double-cask-15-year-old-scotch-whisky",
+   "title": "The Macallan Double Cask 15 Year Old Scotch Whisky"
+  },
+  "laurent-perrier-rose-champagne-75cl-copy": {
+   "image": "/media/cutouts/laurent-perrier-rose-champagne-75cl-copy.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.thebottleclub.com/products/laurent-perrier-nv-rose-champagne-75cl",
+   "title": "Laurent-Perrier Cuv\u00e9e Ros\u00e9 Champagne, 75 cl"
+  },
+  "jameson-irish-whiskey-4-5l": {
+   "image": "/media/cutouts/jameson-irish-whiskey-4-5l.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://sethwinery.com.ng/product/jameson/",
+   "title": "Jameson Irish Whisky"
+  },
+  "william-lawsons-75cl": {
+   "image": "/media/cutouts/william-lawsons-75cl.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://winehousenigeria.com/product/william-lawsons/",
+   "title": "William Lawson&#8217;s"
+  },
+  "8pm-premium-black-whisky": {
+   "image": "/media/cutouts/8pm-premium-black-whisky.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://sethwinery.com.ng/product/8pm-premium-black/",
+   "title": "8PM Premium Black"
+  },
+  "action-bitters": {
+   "image": "/media/cutouts/action-bitters.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://sethwinery.com.ng/product/action-bitters/",
+   "title": "Action Bitters"
+  },
+  "power-horse-big": {
+   "image": "/media/cutouts/power-horse-big.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://mainframesdrinks.com/product/power-horse/",
+   "title": "Power Horse Energy Drink"
+  },
+  "red-bull": {
+   "image": "/media/cutouts/red-bull.webp",
+   "previous": "/media/catalogue/red-bull-250ml.png",
+   "source": "Supplied catalogue",
+   "title": ""
+  },
+  "amarula-cream-liquor": {
+   "image": "/media/cutouts/amarula-cream-liquor.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.delmesaliquor.com/products/amarula",
+   "title": "Amarula Cream Liqueur"
+  },
+  "campari-bitters": {
+   "image": "/media/cutouts/campari-bitters.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.konga.com/product/campari-bitters-70cl-x-1-bottle-6125834",
+   "title": "Campari Bitters - 70cl X 1 Bottle | Konga"
+  },
+  "kuemmerling": {
+   "image": "/media/cutouts/kuemmerling.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://winehousenigeria.com/product/kuemmerling/",
+   "title": "Kuemmerling"
+  },
+  "ciroc-premium-vodka": {
+   "image": "/media/cutouts/ciroc-premium-vodka.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.delmesaliquor.com/products/ciroc-vodka",
+   "title": "Ciroc Vodka"
+  },
+  "lords-dry-gin": {
+   "image": "/media/cutouts/lords-dry-gin.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://sethwinery.com.ng/product/lords-dry-gin/",
+   "title": "Lord&#8217;s Dry Gin"
+  },
+  "st-remy-vsop-french-brandy": {
+   "image": "/media/cutouts/st-remy-vsop-french-brandy.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://winehousenigeria.com/product/st-remy-vsop/",
+   "title": "St Remy VSOP"
+  },
+  "the-balvenie-caribbean-cask-14-year-old": {
+   "image": "/media/cutouts/the-balvenie-caribbean-cask-14-year-old.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.delmesaliquor.com/products/the-balvenie-caribbean-cask-14-year-old-scotch-whisky",
+   "title": "The Balvenie Caribbean Cask 14 Year Old Scotch Whisky"
+  },
+  "the-balvenie-doublewood-12-year-old": {
+   "image": "/media/cutouts/the-balvenie-doublewood-12-year-old.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.thebottleclub.com/products/the-balvenie-doublewood-12-malt-whisky",
+   "title": "The Balvenie Doublewood 12 Year Old Single Malt Scotch Whisky, 70 cl"
+  },
+  "macallan-triple-cask-12-years-old": {
+   "image": "/media/cutouts/macallan-triple-cask-12-years-old.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.thebottleclub.com/products/the-macallan-12-year-old-triple-cask-70-cl",
+   "title": "The Macallan 12 Year Old Triple Cask Whisky, 70 cl"
+  },
+  "captain-morgan-spiced-gold-rum-2": {
+   "image": "/media/cutouts/captain-morgan-spiced-gold-rum-2.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.thebottleclub.com/products/captain-morgan-spiced-rum",
+   "title": "Captain Morgan Spiced Gold Rum, 70 cl"
+  },
+  "monkey-shoulder": {
+   "image": "/media/cutouts/monkey-shoulder.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.delmesaliquor.com/products/monkey-shoulder-blended-scotch-whisky",
+   "title": "Monkey Shoulder Blended Scotch Whisky"
+  },
+  "andre-brut": {
+   "image": "/media/cutouts/andre-brut.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://spirits.ng/product/andre-brut-75cl-bottle/",
+   "title": "Andre Brut 75cl  Bottle"
+  },
+  "luc-belaire-rose-fantome-wine": {
+   "image": "/media/cutouts/luc-belaire-rose-fantome-wine.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.thebottleclub.com/products/luc-belaire-rose-fantome",
+   "title": "Luc Belaire Rose Fantome, 1.5 L"
+  },
+  "veuve-clicquot-brut": {
+   "image": "/media/cutouts/veuve-clicquot-brut.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://winehousenigeria.com/product/veuve-clicquot-yellow-label/",
+   "title": "Veuve Clicquot Brut"
+  },
+  "sandeman-fine-ruby-porto": {
+   "image": "/media/cutouts/sandeman-fine-ruby-porto.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://winehousenigeria.com/product/sandeman-fine-ruby-porto/",
+   "title": "Sandeman Fine Ruby Porto"
+  },
+  "johnnie-walker-white-walker-70cl": {
+   "image": "/media/cutouts/johnnie-walker-white-walker-70cl.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.thebottleclub.com/products/johnnie-walker-white-walker-whisky",
+   "title": "Johnnie Walker White Walker Whisky, 70 cl"
+  },
+  "johnnie-walker-blue-label": {
+   "image": "/media/cutouts/johnnie-walker-blue-label.webp",
+   "previous": "/media/catalogue/johnnie-walker-blue.webp",
+   "source": "Supplied catalogue",
+   "title": ""
+  },
+  "sierra-tequila-silver": {
+   "image": "/media/cutouts/sierra-tequila-silver.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.thebottleclub.com/products/sierra-silver-tequila-50-cl",
+   "title": "Sierra Silver Tequila, 50 cl"
+  },
+  "veuve-du-vernay-ice-rose-75cl": {
+   "image": "/media/cutouts/veuve-du-vernay-ice-rose-75cl.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://winehousenigeria.com/product/veuve-du-vernay-ice-rose/",
+   "title": "Veuve Du Vernay Ice Ros\u00e9"
+  },
+  "gordons-london-dry-gin": {
+   "image": "/media/cutouts/gordons-london-dry-gin.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://winehousenigeria.com/product/gordons-dry-gin/",
+   "title": "Gordon&#8217;s Dry Gin"
+  },
+  "andre-rose": {
+   "image": "/media/cutouts/andre-rose.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://spirits.ng/product/andre-rose-75cl-bottle/",
+   "title": "Andre Rose 75cl Bottle"
+  },
+  "magic-moment-75cl": {
+   "image": "/media/cutouts/magic-moment-75cl.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://spirits.ng/product/magic-moment-bottle/",
+   "title": "Magic Moment Bottle"
+  },
+  "skyy-vodka-1l": {
+   "image": "/media/cutouts/skyy-vodka-1l.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.delmesaliquor.com/products/skyy-vodka",
+   "title": "Skyy Vodka"
+  },
+  "jack-daniels-old-no-7": {
+   "image": "/media/cutouts/jack-daniels-old-no-7.webp",
+   "previous": "/media/catalogue/jack-daniels-old-no7.png",
+   "source": "Supplied catalogue",
+   "title": ""
+  },
+  "toma-toma-red-wine-70cl": {
+   "image": "/media/cutouts/toma-toma-red-wine-70cl.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://spirits.ng/product/toma-toma-red-wine-bottle/",
+   "title": "Toma Toma Red Wine Bottle"
+  },
+  "american-honey-70cl": {
+   "image": "/media/cutouts/american-honey-70cl.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://winehousenigeria.com/product/american-honey/",
+   "title": "American Honey"
+  },
+  "teeling-whiskey-small-batch-70cl": {
+   "image": "/media/cutouts/teeling-whiskey-small-batch-70cl.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.thebottleclub.com/products/teeling-small-batch-whiskey-70-cl",
+   "title": "Teeling Small Batch Whiskey, 70 cl"
+  },
+  "laurent-perrier-brut-75cl": {
+   "image": "/media/cutouts/laurent-perrier-brut-75cl.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://spirits.ng/product/laurent-perrier-brut-bottle/",
+   "title": "Laurent Perrier brut Bottle"
+  },
+  "remy-martin-vsop-70cl": {
+   "image": "/media/cutouts/remy-martin-vsop-70cl.webp",
+   "previous": "/media/catalogue/remy-vsop.png",
+   "source": "Supplied catalogue",
+   "title": ""
+  },
+  "jameson-black-barrel-70cl": {
+   "image": "/media/cutouts/jameson-black-barrel-70cl.webp",
+   "previous": "/media/catalogue/jameson-black-barrel.png",
+   "source": "Supplied catalogue",
+   "title": ""
+  },
+  "dusse-vsop-75cl": {
+   "image": "/media/cutouts/dusse-vsop-75cl.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://winehousenigeria.com/product/dusse-vsop/",
+   "title": "D\u2019USS\u00c9 VSOP"
+  },
+  "moet-chandon-nectar-imperial-rose": {
+   "image": "/media/cutouts/moet-chandon-nectar-imperial-rose.webp",
+   "previous": "/media/catalogue/moet-nectar-rose.png",
+   "source": "Supplied catalogue",
+   "title": ""
+  },
+  "moet-chandon-imperial-brut": {
+   "image": "/media/cutouts/moet-chandon-imperial-brut.webp",
+   "previous": "/media/catalogue/moet-imperial-brut.png",
+   "source": "Supplied catalogue",
+   "title": ""
+  },
+  "moet-and-chandon-ice-imperial": {
+   "image": "/media/cutouts/moet-and-chandon-ice-imperial.webp",
+   "previous": "/media/catalogue/moet-ice.png",
+   "source": "Supplied catalogue",
+   "title": ""
+  },
+  "moet-nectar-imperial-demi-sec-75cl": {
+   "image": "/media/cutouts/moet-nectar-imperial-demi-sec-75cl.webp",
+   "previous": "/media/catalogue/moet-nectar.png",
+   "source": "Supplied catalogue",
+   "title": ""
+  },
+  "laurent-perrier-demi-sec": {
+   "image": "/media/cutouts/laurent-perrier-demi-sec.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://spirits.ng/product/laurent-perrier-demi-sec-bottle/",
+   "title": "Laurent Perrier Demi-Sec Bottle"
+  },
+  "malibu-coconut-rum": {
+   "image": "/media/cutouts/malibu-coconut-rum.webp",
+   "previous": "/media/catalogue/malibu-original-us.png",
+   "source": "Supplied catalogue",
+   "title": ""
+  },
+  "kahlua-coffee-liqueur-70cl": {
+   "image": "/media/cutouts/kahlua-coffee-liqueur-70cl.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.thebottleclub.com/products/kahlua-coffee-liqueur-70-cl",
+   "title": "Kahlua Coffee Liqueur, 70 cl"
+  },
+  "grey-goose-vodka": {
+   "image": "/media/cutouts/grey-goose-vodka.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.delmesaliquor.com/products/grey-goose-vodka",
+   "title": "Grey Goose Vodka"
+  },
+  "singleton-of-dufftown-15y-70cl": {
+   "image": "/media/cutouts/singleton-of-dufftown-15y-70cl.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.thebottleclub.com/products/the-singleton-of-dufftown-15-year-old-single-malt-scotch-whisky-70-cl",
+   "title": "The Singleton of Dufftown 15 Year Old Single Malt Scotch Whisky, 70 cl"
+  },
+  "bombay-sapphire-gin": {
+   "image": "/media/cutouts/bombay-sapphire-gin.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://winehousenigeria.com/product/bombay-sapphire/",
+   "title": "Bombay Sapphire"
+  },
+  "beefeater-london-dry-gin": {
+   "image": "/media/cutouts/beefeater-london-dry-gin.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.delmesaliquor.com/products/beefeater-london-dry-gin",
+   "title": "Beefeater London Dry Gin"
+  },
+  "johnnie-walker-red-label-70cl": {
+   "image": "/media/cutouts/johnnie-walker-red-label-70cl.webp",
+   "previous": "/media/catalogue/johnnie-walker-red.webp",
+   "source": "Supplied catalogue",
+   "title": ""
+  },
+  "johnnie-walker-black-label-70cl": {
+   "image": "/media/cutouts/johnnie-walker-black-label-70cl.webp",
+   "previous": "/media/catalogue/johnnie-walker-black.webp",
+   "source": "Supplied catalogue",
+   "title": ""
+  },
+  "hennessy-xo-70cl": {
+   "image": "/media/cutouts/hennessy-xo-70cl.webp",
+   "previous": "/media/catalogue/hennessy-xo.png",
+   "source": "Supplied catalogue",
+   "title": ""
+  },
+  "hennessy-vs-75cl": {
+   "image": "/media/cutouts/hennessy-vs-75cl.webp",
+   "previous": "/media/catalogue/hennessy-vs.png",
+   "source": "Supplied catalogue",
+   "title": ""
+  },
+  "hennessy-vsop-70cl": {
+   "image": "/media/cutouts/hennessy-vsop-70cl.webp",
+   "previous": "/media/catalogue/hennessy-vsop.png",
+   "source": "Supplied catalogue",
+   "title": ""
+  },
+  "hennessy-vs-cognac": {
+   "image": "/media/cutouts/hennessy-vs-cognac.webp",
+   "previous": "/media/catalogue/hennessy-vs.png",
+   "source": "Supplied catalogue",
+   "title": ""
+  },
+  "glenlivet-founders-reserve": {
+   "image": "/media/cutouts/glenlivet-founders-reserve.webp",
+   "previous": "/media/catalogue/glenlivet-founders.png",
+   "source": "Supplied catalogue",
+   "title": ""
+  },
+  "glenfiddich-18-years-70cl": {
+   "image": "/media/cutouts/glenfiddich-18-years-70cl.webp",
+   "previous": "/media/catalogue/glenfiddich-18.png",
+   "source": "Supplied catalogue",
+   "title": ""
+  },
+  "glenfiddich-15-years-70cl": {
+   "image": "/media/cutouts/glenfiddich-15-years-70cl.webp",
+   "previous": "/media/catalogue/glenfiddich-15.png",
+   "source": "Supplied catalogue",
+   "title": ""
+  },
+  "glenfiddich-12-years-70cl": {
+   "image": "/media/cutouts/glenfiddich-12-years-70cl.webp",
+   "previous": "/media/catalogue/glenfiddich-12.png",
+   "source": "Supplied catalogue",
+   "title": ""
+  },
+  "chivas-regal-18-years-old": {
+   "image": "/media/cutouts/chivas-regal-18-years-old.webp",
+   "previous": "/media/catalogue/chivas-18.png",
+   "source": "Supplied catalogue",
+   "title": ""
+  },
+  "chivas-regal-xv-15-years-70cl": {
+   "image": "/media/cutouts/chivas-regal-xv-15-years-70cl.webp",
+   "previous": "/media/catalogue/chivas-xv.png",
+   "source": "Supplied catalogue",
+   "title": ""
+  },
+  "chivas-regal-12-years-70cl": {
+   "image": "/media/cutouts/chivas-regal-12-years-70cl.webp",
+   "previous": "/media/catalogue/chivas-12.png",
+   "source": "Supplied catalogue",
+   "title": ""
+  },
+  "clase-azul-reposado-tequila": {
+   "image": "/media/cutouts/clase-azul-reposado-tequila.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.delmesaliquor.com/products/clase-azul-reposado-tequila",
+   "title": "Clase Azul Reposado Tequila"
+  },
+  "baileys-original-irish-cream": {
+   "image": "/media/cutouts/baileys-original-irish-cream.webp",
+   "previous": "/media/catalogue/baileys-original.png",
+   "source": "Supplied catalogue",
+   "title": ""
+  },
+  "absolut-vodka-vanilia": {
+   "image": "/media/cutouts/absolut-vodka-vanilia.webp",
+   "previous": "/media/catalogue/absolut-vanilia.jpg",
+   "source": "Supplied catalogue",
+   "title": ""
+  },
+  "absolut-raspberry": {
+   "image": "/media/cutouts/absolut-raspberry.webp",
+   "previous": "/media/catalogue/absolut-raspberry.jpg",
+   "source": "Supplied catalogue",
+   "title": ""
+  },
+  "absolut-citron": {
+   "image": "/media/cutouts/absolut-citron.webp",
+   "previous": "/media/catalogue/absolut-citron.jpg",
+   "source": "Supplied catalogue",
+   "title": ""
+  },
+  "absolut-vodka": {
+   "image": "/media/cutouts/absolut-vodka.webp",
+   "previous": "/media/catalogue/absolut-original.jpeg",
+   "source": "Supplied catalogue",
+   "title": ""
+  },
+  "olmeca-tequila-gold": {
+   "image": "/media/cutouts/olmeca-tequila-gold.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://spirits.ng/product/olmeca-gold-75cl-bottle/",
+   "title": "Olmeca Gold 75cl Bottle"
+  },
+  "olmeca-blanco-tequila": {
+   "image": "/media/cutouts/olmeca-blanco-tequila.webp",
+   "previous": "/media/catalogue/olmeca-silver.webp",
+   "source": "Supplied catalogue",
+   "title": ""
+  },
+  "martell-xo": {
+   "image": "/media/cutouts/martell-xo.webp",
+   "previous": "/media/catalogue/martell-xo.png",
+   "source": "Supplied catalogue",
+   "title": ""
+  },
+  "martell-vs-single-distillery-70cl": {
+   "image": "/media/cutouts/martell-vs-single-distillery-70cl.webp",
+   "previous": "/media/catalogue/martell-vs.png",
+   "source": "Supplied catalogue",
+   "title": ""
+  },
+  "martell-blue-swift-750ml": {
+   "image": "/media/cutouts/martell-blue-swift-750ml.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://winehousenigeria.com/product/martell-blue-swift/",
+   "title": "Martell Blue Swift"
+  },
+  "jameson-whiskey-20cl-miniature": {
+   "image": "/media/cutouts/jameson-whiskey-20cl-miniature.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://sethwinery.com.ng/product/jameson/",
+   "title": "Jameson Irish Whisky"
+  },
+  "jameson-original-irish-whiskey": {
+   "image": "/media/cutouts/jameson-original-irish-whiskey.webp",
+   "previous": "/media/catalogue/jameson-original.png",
+   "source": "Supplied catalogue",
+   "title": ""
+  },
+  "bacchus-tonic-wine": {
+   "image": "/media/cutouts/bacchus-tonic-wine.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://mainframesdrinks.com/product/bacchus-tonic-wine/",
+   "title": "Bacchus Tonic Wine"
+  },
+  "imperial-blue": {
+   "image": "/media/cutouts/imperial-blue.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://sethwinery.com.ng/product/imperial-blue/",
+   "title": "Imperial Blue"
+  },
+  "4th-street-sweet-red": {
+   "image": "/media/cutouts/4th-street-sweet-red.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://spirits.ng/product/4th-street-red-bottle/",
+   "title": "4th Street Red Bottle"
+  },
+  "4th-street-sweet-rose-wine": {
+   "image": "/media/cutouts/4th-street-sweet-rose-wine.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://spirits.ng/product/4th-street-rose-bottle/",
+   "title": "4th Street Rose Bottle"
+  },
+  "4th-street-sweet-white": {
+   "image": "/media/cutouts/4th-street-sweet-white.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://spirits.ng/product/4th-street-white-wine-bottle/",
+   "title": "4th Street White Wine Bottle"
+  },
+  "aquafina-table-water": {
+   "image": "/media/cutouts/aquafina-table-water.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://mainframesdrinks.com/product/aquafina-75cl-x-12/",
+   "title": "Aquafina 75Cl x 12"
+  },
+  "asconi-agor-sweet-red-wine": {
+   "image": "/media/cutouts/asconi-agor-sweet-red-wine.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://spirits.ng/product/asconi-agor-bottles/",
+   "title": "Asconi Agor Bottles"
+  },
+  "aznauri-peach-sweet-white-wine": {
+   "image": "/media/cutouts/aznauri-peach-sweet-white-wine.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://winehousenigeria.com/product/aznauri-peach/",
+   "title": "Aznauri Peach"
+  },
+  "bacardi-superior-carta-blanca-rum": {
+   "image": "/media/cutouts/bacardi-superior-carta-blanca-rum.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.thebottleclub.com/products/bacardi-carta-blanca-rum-150-cl",
+   "title": "Bacardi Carta Blanca Rum, 1.5 L"
+  },
+  "baileys-salted-caramel": {
+   "image": "/media/cutouts/baileys-salted-caramel.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.thebottleclub.com/products/baileys-salted-caramel-irish-cream-liqueur-50-cl",
+   "title": "Baileys Salted Caramel Irish Cream Liqueur, 50 cl"
+  },
+  "ballantines-finest-blended-scotch-whisky": {
+   "image": "/media/cutouts/ballantines-finest-blended-scotch-whisky.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://spirits.ng/product/ballantines-finest-bottle/",
+   "title": "Ballantines finest Bottle"
+  },
+  "beefeater-pink-strawberry-gin": {
+   "image": "/media/cutouts/beefeater-pink-strawberry-gin.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.thebottleclub.com/products/beefeater-pink-gin",
+   "title": "Beefeater Pink Gin, 70 cl"
+  },
+  "belvedere-smogory-forest-vodk": {
+   "image": "/media/cutouts/belvedere-smogory-forest-vodk.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.thebottleclub.com/products/belvedere-single-estate-smogory-forest",
+   "title": "Belvedere Single Estate, Smogory Forest, 70 cl"
+  },
+  "black-bullet-energy-drink": {
+   "image": "/media/cutouts/black-bullet-energy-drink.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://spirits.ng/product/black-bullet-drink-250ml-can/",
+   "title": "Black Bullet Drink  250ml Can"
+  },
+  "blue-nun-24k-gold-edition": {
+   "image": "/media/cutouts/blue-nun-24k-gold-edition.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://spirits.ng/product/blu-nun-24k-gold-70cl-bottle/",
+   "title": "Blu Nun 24K Gold 70cl Bottle"
+  },
+  "blue-nun-rose": {
+   "image": "/media/cutouts/blue-nun-rose.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://spirits.ng/product/blu-nun-rose-70cl-bottle/",
+   "title": "Blu Nun Rose 70cl Bottle"
+  },
+  "bottega-gold-prosecco-brut-sparkling-wine": {
+   "image": "/media/cutouts/bottega-gold-prosecco-brut-sparkling-wine.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.thebottleclub.com/products/bottega-gold-prosecco-20cl",
+   "title": "Bottega Gold Prosecco, 20 cl"
+  },
+  "buy-1-bottle-of-jj-corry-the-gael-irish-whiskey": {
+   "image": "/media/cutouts/buy-1-bottle-of-jj-corry-the-gael-irish-whiskey.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.delmesaliquor.com/products/jj-corry-the-gael-irish-whiskey",
+   "title": "JJ Corry The Gael Irish Whiskey"
+  },
+  "camino-tequila-blanco": {
+   "image": "/media/cutouts/camino-tequila-blanco.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://spirits.ng/product/camino-white-bottle/",
+   "title": "Camino White Bottle"
+  },
+  "carlo-rossi-california-white-wine": {
+   "image": "/media/cutouts/carlo-rossi-california-white-wine.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://spirits.ng/product/carlo-rossi-white-bottle/",
+   "title": "Carlo Rossi White Bottle"
+  },
+  "casamigos-reposado-gold-tequila": {
+   "image": "/media/cutouts/casamigos-reposado-gold-tequila.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://spirits.ng/product/casamigos-reposado-bottle/",
+   "title": "Casamigos Reposado Bottle"
+  },
+  "chelsea-big-bottle": {
+   "image": "/media/cutouts/chelsea-big-bottle.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://mainframesdrinks.com/product/chelsea-london-dry-gin/",
+   "title": "Chelsea"
+  },
+  "chivas-25-year-old": {
+   "image": "/media/cutouts/chivas-25-year-old.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.delmesaliquor.com/products/chivas-regal-25-year-old-scotch-whisky",
+   "title": "Chivas Regal 25 Year Old Scotch Whisky"
+  },
+  "dead-mans-fingers-pineapple-rum": {
+   "image": "/media/cutouts/dead-mans-fingers-pineapple-rum.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.thebottleclub.com/products/dead-man-s-fingers-pineapple-rum-half-bottle-35-cl",
+   "title": "Dead Man\u2019s Fingers Pineapple Rum Half Bottle, 35 cl"
+  },
+  "declan-de-espana-exclusive-white-wine": {
+   "image": "/media/cutouts/declan-de-espana-exclusive-white-wine.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://winehousenigeria.com/product/declan-exclusive-white/",
+   "title": "Declan Exclusive White"
+  },
+  "declan-sweet-red-wine": {
+   "image": "/media/cutouts/declan-sweet-red-wine.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.konga.com/product/declan-sweet-red-wine-70cl-single-bottle-5933057",
+   "title": "Declan Sweet Red Wine - 70cl - Single Bottle | Konga"
+  },
+  "eight-reserve-anejo-tequila": {
+   "image": "/media/cutouts/eight-reserve-anejo-tequila.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.thebottleclub.com/products/818-eight-reserve-anejo-tequila-70-cl",
+   "title": "818 Eight Reserve Anejo Tequila, 75 cl"
+  },
+  "escudo-rojo": {
+   "image": "/media/cutouts/escudo-rojo.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://winehousenigeria.com/product/escudo-rojo/",
+   "title": "Escudo Rojo"
+  },
+  "eva-sparkling-red-wine": {
+   "image": "/media/cutouts/eva-sparkling-red-wine.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://mainframesdrinks.com/product/eva-red-wine-75cl-x-6/",
+   "title": "Eva Red Wine 75Cl x 6"
+  },
+  "four-cousins-natural-sweet-red": {
+   "image": "/media/cutouts/four-cousins-natural-sweet-red.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://winehousenigeria.com/product/four-cousins-natural-sweet-red-wine/",
+   "title": "Four Cousins Sweet Red"
+  },
+  "four-cousins-natural-sweet-white-wine": {
+   "image": "/media/cutouts/four-cousins-natural-sweet-white-wine.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://winehousenigeria.com/product/four-cousins-sweet-white/",
+   "title": "Four Cousins Sweet White"
+  },
+  "gh-mumm-grand-cordon-brut": {
+   "image": "/media/cutouts/gh-mumm-grand-cordon-brut.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://spirits.ng/product/mumm-grand-cordon-75cl-bottle/",
+   "title": "Mumm Grand Cordon 75cl Bottle"
+  },
+  "glenfiddich-23-years-old": {
+   "image": "/media/cutouts/glenfiddich-23-years-old.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.thebottleclub.com/products/glenfiddich-grand-cru-23-year-old-single-malt-whisky-70cl",
+   "title": "Glenfiddich Grand Cru 23 Year Old Single Malt Whisky, 70 cl"
+  },
+  "glenlivet-21-years": {
+   "image": "/media/cutouts/glenlivet-21-years.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.thebottleclub.com/products/the-glenlivet-archive-21yo-malt-whisky",
+   "title": "The Glenlivet Archive 21 Year Old Malt Whisky, 70 cl"
+  },
+  "glenmorangie-nectar-dor-whisky": {
+   "image": "/media/cutouts/glenmorangie-nectar-dor-whisky.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.delmesaliquor.com/products/glenmorangie-nectar-dor-scotch-whisky",
+   "title": "Glenmorangie Nectar d'Or Scotch Whisky"
+  },
+  "grants-triple-wood-70cl": {
+   "image": "/media/cutouts/grants-triple-wood-70cl.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://winehousenigeria.com/product/grants-triple-wood/",
+   "title": "Grant&#8217;s Triple Wood"
+  },
+  "highland-park-21-years-old-whiskey": {
+   "image": "/media/cutouts/highland-park-21-years-old-whiskey.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.delmesaliquor.com/products/highland-park-21-year-old-scotch-whisky-2022-release",
+   "title": "Highland Park 21 Year Old Scotch Whisky 2022 Release"
+  },
+  "jack-daniels-sinatra-select": {
+   "image": "/media/cutouts/jack-daniels-sinatra-select.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.thebottleclub.com/products/jack-daniels-sinatra-select-whiskey",
+   "title": "Jack Daniel's Sinatra Select Whiskey, 1 l"
+  },
+  "jagermeister": {
+   "image": "/media/cutouts/jagermeister.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.thebottleclub.com/products/jagermeister-1-l",
+   "title": "Jagermeister, 1 L"
+  },
+  "jameson-irish-whiskey-stout-edition": {
+   "image": "/media/cutouts/jameson-irish-whiskey-stout-edition.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.thebottleclub.com/products/jameson-caskmates-stout-edition-irish-whiskey-70-cl",
+   "title": "Jameson Caskmates Stout Edition Irish Whiskey, 70 cl"
+  },
+  "jj-corry-the-hanson-irish-whiskey": {
+   "image": "/media/cutouts/jj-corry-the-hanson-irish-whiskey.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.delmesaliquor.com/products/j-j-corry-the-hanson-blended-irish-whiskey-batch-1",
+   "title": "JJ Corry The Hanson Blended Irish Whiskey"
+  },
+  "johnnie-walker-blonde-label": {
+   "image": "/media/cutouts/johnnie-walker-blonde-label.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.thebottleclub.com/products/johnnie-walker-blonde-whisky-70-cl",
+   "title": "Johnnie Walker Blonde Whisky, 70 cl"
+  },
+  "johnnie-walker-double-black-label": {
+   "image": "/media/cutouts/johnnie-walker-double-black-label.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://spirits.ng/product/johnnie-walker-double-black-bottle/",
+   "title": "Johnnie Walker double Black Bottle"
+  },
+  "jura-island-12-years": {
+   "image": "/media/cutouts/jura-island-12-years.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.thebottleclub.com/products/jura-single-malt-scotch-whisky-12yo-70cl",
+   "title": "Jura Single Malt Scotch Whisky 12 Year Old, 70 cl"
+  },
+  "lamothe-parrot-classic-red": {
+   "image": "/media/cutouts/lamothe-parrot-classic-red.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://winehousenigeria.com/product/lamothe-parrot-original-classic-red-wine/",
+   "title": "Lamothe Parrot Original Classic Red Wine"
+  },
+  "luc-belaire-rare-luxe": {
+   "image": "/media/cutouts/luc-belaire-rare-luxe.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.thebottleclub.com/products/luc-belaire-luxe-1-5-l",
+   "title": "Luc Belaire Luxe, 1.5 L"
+  },
+  "macallan-double-cask-18-years": {
+   "image": "/media/cutouts/macallan-double-cask-18-years.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.delmesaliquor.com/products/the-macallan-18-year-old-double-cask-scotch-whisky-2025",
+   "title": "The Macallan 18 Year Old Double Cask Scotch Whisky 2025"
+  },
+  "malta-guiness-non-alcoholic-malt-drink": {
+   "image": "/media/cutouts/malta-guiness-non-alcoholic-malt-drink.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.thebottleclub.com/products/malta-guinness-non-alcoholic-stout-beer-bottle-multipack-24-x-330-ml",
+   "title": "Malta Guinness Non Alcoholic Stout Beer Bottle Multipack, 24 x 330 ml"
+  },
+  "martell-chanteloup-xxo": {
+   "image": "/media/cutouts/martell-chanteloup-xxo.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://spirits.ng/product/martell-xxo-70cl-bottle/",
+   "title": "Martell XXO 70cl Bottle"
+  },
+  "martini-asti-sparkling-wine": {
+   "image": "/media/cutouts/martini-asti-sparkling-wine.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.thebottleclub.com/products/martini-asti",
+   "title": "Martini Asti, 75 cl"
+  },
+  "nederburg-cabernet-sauvignon-dry-wine": {
+   "image": "/media/cutouts/nederburg-cabernet-sauvignon-dry-wine.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://spirits.ng/product/nederburg-cabernet-sauvignon-bottle/",
+   "title": "Nederburg Cabernet Sauvignon Bottle"
+  },
+  "original-best-cream-cream-liqueur-20cl": {
+   "image": "/media/cutouts/original-best-cream-cream-liqueur-20cl.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://spirits.ng/product/best-cream-75cl-bottle/",
+   "title": "Best Cream 75cl Bottle"
+  },
+  "sargento-tequela-crema-de-fresas-tequila": {
+   "image": "/media/cutouts/sargento-tequela-crema-de-fresas-tequila.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://winehousenigeria.com/product/sargento-tequela-strawberry/",
+   "title": "Sargento Tequela Strawberry"
+  },
+  "schweppes-bitter-lemon-soft-drink": {
+   "image": "/media/cutouts/schweppes-bitter-lemon-soft-drink.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.thebottleclub.com/products/schweppes-bitter-lemon-1-l",
+   "title": "Schweppes Bitter Lemon, 1 L"
+  },
+  "sheridans-irish-cream-coffee-liqueur": {
+   "image": "/media/cutouts/sheridans-irish-cream-coffee-liqueur.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.thebottleclub.com/products/sheridan-s-coffee-liqueur",
+   "title": "Sheridan\u2019s Coffee Liqueur, 50 cl"
+  },
+  "sheridans-irish-cream-coffee-liqueur-500ml": {
+   "image": "/media/cutouts/sheridans-irish-cream-coffee-liqueur-500ml.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.thebottleclub.com/products/sheridan-s-coffee-liqueur",
+   "title": "Sheridan\u2019s Coffee Liqueur, 50 cl"
+  },
+  "sir-edwards-70cl": {
+   "image": "/media/cutouts/sir-edwards-70cl.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://winehousenigeria.com/product/sir-edwards-finest-whisky/",
+   "title": "Sir Edward&#8217;s Finest Whisky"
+  },
+  "teeling-whiskey-blackpitts": {
+   "image": "/media/cutouts/teeling-whiskey-blackpitts.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.delmesaliquor.com/products/teeling-blackpitts-peated-single-malt-irish-whiskey",
+   "title": "Teeling Blackpitts Peated Single Malt Irish Whiskey"
+  },
+  "tenjaku-japanese-whisky": {
+   "image": "/media/cutouts/tenjaku-japanese-whisky.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.delmesaliquor.com/products/tenjaku-blended-japanese-whisky",
+   "title": "Tenjaku Blended Japanese Whisky"
+  },
+  "the-balvenie-21-years-single-malt-scotch-whiskey": {
+   "image": "/media/cutouts/the-balvenie-21-years-single-malt-scotch-whiskey.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.delmesaliquor.com/products/the-balvenie-portwood-21-year-old-scotch-whisky",
+   "title": "The Balvenie Portwood 21 Year Old Scotch Whisky"
+  },
+  "the-macallan-30-years-sherry-oak": {
+   "image": "/media/cutouts/the-macallan-30-years-sherry-oak.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.delmesaliquor.com/products/the-macallan-sherry-oak-30-year-old-scotch-whisky-2023",
+   "title": "The Macallan Sherry Oak 30 Year Old Scotch Whisky 2024"
+  },
+  "the-macallan-diamonds-are-forever": {
+   "image": "/media/cutouts/the-macallan-diamonds-are-forever.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.delmesaliquor.com/products/the-macallan-diamonds-are-forever-55th-anniversary-release-scotch-whisky",
+   "title": "The Macallan Diamonds Are Forever 55th Anniversary Release Scotch Whisky"
+  },
+  "the-original-gold-bar-american-whiskey": {
+   "image": "/media/cutouts/the-original-gold-bar-american-whiskey.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.thebottleclub.com/products/gold-bar-american-whiskey-75-cl",
+   "title": "Gold Bar American Whiskey, 75 cl"
+  },
+  "venve-du-vernay-ice-rose": {
+   "image": "/media/cutouts/venve-du-vernay-ice-rose.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://winehousenigeria.com/product/veuve-du-vernay-ice-rose/",
+   "title": "Veuve Du Vernay Ice Ros\u00e9"
+  },
+  "volcan-de-mi-tierra-xa-tequila-extra-anejo": {
+   "image": "/media/cutouts/volcan-de-mi-tierra-xa-tequila-extra-anejo.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.delmesaliquor.com/products/volcan-de-mi-tierra-xa-tequila",
+   "title": "Volc\u00e1n De Mi Tierra XA Tequila"
+  },
+  "william-lawsons-blended-scotch-whisky": {
+   "image": "/media/cutouts/william-lawsons-blended-scotch-whisky.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://winehousenigeria.com/product/william-lawsons/",
+   "title": "William Lawson&#8217;s"
+  },
+  "neft-vodka-white-barrel-vodka-750ml": {
+   "image": "/media/cutouts/neft-vodka-white-barrel-vodka-750ml.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.thebottleclub.com/products/neft-vodka",
+   "title": "NEFT Vodka, 70 cl"
+  },
+  "bisquit-dubouche-vsop-cognac-70cl": {
+   "image": "/media/cutouts/bisquit-dubouche-vsop-cognac-70cl.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://naijaliquor.com/product/bisquit-dubouche-vsop-cognac-70cl/",
+   "title": "Bisquit & Dubouche VSOP | Cognac | 70cl"
+  },
+  "bisquit-dubouche-xo-cognac-70cl": {
+   "image": "/media/cutouts/bisquit-dubouche-xo-cognac-70cl.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://naijaliquor.com/product/bisquit-dubouche-xo-cognac-70cl/",
+   "title": "Bisquit & Dubouche XO | Cognac | 70cl"
+  },
+  "bold-98-irish-whiskey-whiskey-70cl": {
+   "image": "/media/cutouts/bold-98-irish-whiskey-whiskey-70cl.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://cellarcentral.ng/product/bold-98-irish-whiskey/",
+   "title": "Bold 98 Irish Whiskey | Cellar Central"
+  },
+  "bree-merlot-red-wine": {
+   "image": "/media/cutouts/bree-merlot-red-wine.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.konga.com/product/bree-merlot-red-wine-single-bottle-70cl-5885034",
+   "title": "Bree Merlot  Red Wine - Single Bottle - 70cl | Konga"
+  },
+  "carvo-caramel-and-vodka-infusion": {
+   "image": "/media/cutouts/carvo-caramel-and-vodka-infusion.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.liquoretc.com/product-page/kwv-carvo-caramel-and-vodka-infusion-75cl",
+   "title": "Buy Carvo Caramel And Vodka Infusion Online in Nigeria | Liquor ETC"
+  },
+  "castillo-grande-sweet-red-wine": {
+   "image": "/media/cutouts/castillo-grande-sweet-red-wine.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://deiviaextra.com/p/castillo-grande-sweet-red-wine-750ml",
+   "title": "Castillo Grande Sweet Red Wine 750ml"
+  },
+  "chateau-vartely-merlot-wine": {
+   "image": "/media/cutouts/chateau-vartely-merlot-wine.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://winechateau.co.uk/products/chateau-vartely-merlot-dry-red-wine",
+   "title": "Ch\u00e2teau Vartely Merlot | Moldovan Red Wine"
+  },
+  "declan-moscato-sweet-white-wine": {
+   "image": "/media/cutouts/declan-moscato-sweet-white-wine.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.wineshop.africa/ng/p/declan-moscato-sweet-white-wine",
+   "title": "Declan Moscato Sweet White Wine"
+  },
+  "drevnii-monah-pastoral-sweet-red-wine": {
+   "image": "/media/cutouts/drevnii-monah-pastoral-sweet-red-wine.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.regalflowers.com.ng/product/drevnii-monah-pastoral-wine-sweet-red-wine",
+   "title": "Drevnii Monah Pastoral Wine - Sweet Red Wine | Regal Flowers"
+  },
+  "dusse-xo-75cl": {
+   "image": "/media/cutouts/dusse-xo-75cl.webp",
+   "previous": "/placeholder.svg",
+   "source": "https://www.wineshop.africa/ng/p/dusse-xo-750ml",
+   "title": "Dusse XO"
+  }
+ },
+ "taxonomy": {
+  "brands-4th-street-wines": {
+   "url": "https://naijaliquor.com/wp-content/uploads/2025/09/Fourth-Street-Wines.png",
+   "kind": "brands",
+   "slug": "4th-street-wines",
+   "path": "/media/collections/brands-4th-street-wines.webp"
+  },
+  "brands-absolut-vodka": {
+   "url": "https://naijaliquor.com/wp-content/uploads/2025/09/Absolut-Vodka-logo.png",
+   "kind": "brands",
+   "slug": "absolut-vodka",
+   "path": "/media/collections/brands-absolut-vodka.webp"
+  },
+  "brands-aman-tequila": {
+   "url": "https://naijaliquor.com/wp-content/uploads/2026/01/287c89a3b52fc6c33eb4e6691daec87a.webp",
+   "kind": "brands",
+   "slug": "aman-tequila",
+   "path": "/media/collections/brands-aman-tequila.webp"
+  },
+  "brands-bacardi": {
+   "url": "https://naijaliquor.com/wp-content/uploads/2025/09/Bacardi.png",
+   "kind": "brands",
+   "slug": "bacardi",
+   "path": "/media/collections/brands-bacardi.webp"
+  },
+  "brands-baileys": {
+   "url": "https://naijaliquor.com/wp-content/uploads/2025/09/Baileys.png",
+   "kind": "brands",
+   "slug": "baileys",
+   "path": "/media/collections/brands-baileys.webp"
+  },
+  "brands-ballantines": {
+   "url": "https://naijaliquor.com/wp-content/uploads/2025/09/Ballantines-Finest-blended-whisky.png",
+   "kind": "brands",
+   "slug": "ballantines",
+   "path": "/media/collections/brands-ballantines.webp"
+  },
+  "brands-baron-romero": {
+   "url": "https://naijaliquor.com/wp-content/uploads/2025/09/Baron-Romero.png",
+   "kind": "brands",
+   "slug": "baron-romero",
+   "path": "/media/collections/brands-baron-romero.webp"
+  },
+  "brands-belvedere-vodka": {
+   "url": "https://naijaliquor.com/wp-content/uploads/2025/09/Belvedere-Vodka.png",
+   "kind": "brands",
+   "slug": "belvedere-vodka",
+   "path": "/media/collections/brands-belvedere-vodka.webp"
+  },
+  "brands-casamigos": {
+   "url": "https://naijaliquor.com/wp-content/uploads/2026/01/61464f2c159b487cc878133d.webp",
+   "kind": "brands",
+   "slug": "casamigos",
+   "path": "/media/collections/brands-casamigos.webp"
+  },
+  "brands-chateau-vartely": {
+   "url": "https://naijaliquor.com/wp-content/uploads/2025/09/Chateau-Vartely.png",
+   "kind": "brands",
+   "slug": "chateau-vartely",
+   "path": "/media/collections/brands-chateau-vartely.webp"
+  },
+  "brands-dusse": {
+   "url": "https://naijaliquor.com/wp-content/uploads/2025/09/DUSSE.png",
+   "kind": "brands",
+   "slug": "dusse",
+   "path": "/media/collections/brands-dusse.webp"
+  },
+  "brands-don-julio": {
+   "url": "https://naijaliquor.com/wp-content/uploads/2026/01/Don-Julio-Logo-500x281-1.png",
+   "kind": "brands",
+   "slug": "don-julio",
+   "path": "/media/collections/brands-don-julio.webp"
+  },
+  "brands-four-cousins": {
+   "url": "https://naijaliquor.com/wp-content/uploads/2025/09/Four-Cousins-Wines.png",
+   "kind": "brands",
+   "slug": "four-cousins",
+   "path": "/media/collections/brands-four-cousins.webp"
+  },
+  "brands-glenfiddich": {
+   "url": "https://naijaliquor.com/wp-content/uploads/2026/01/Glenfiddich-Logo-PNG-Clipart-Background-scaled.png",
+   "kind": "brands",
+   "slug": "glenfiddich",
+   "path": "/media/collections/brands-glenfiddich.webp"
+  },
+  "brands-glenlivet": {
+   "url": "https://naijaliquor.com/wp-content/uploads/2025/09/Glenlivet.png",
+   "kind": "brands",
+   "slug": "glenlivet",
+   "path": "/media/collections/brands-glenlivet.webp"
+  },
+  "brands-glenmorangie": {
+   "url": "https://naijaliquor.com/wp-content/uploads/2025/02/Glenmorangie-Distilery.png",
+   "kind": "brands",
+   "slug": "glenmorangie",
+   "path": "/media/collections/brands-glenmorangie.webp"
+  },
+  "brands-gordons-london-dry-gin": {
+   "url": "https://naijaliquor.com/wp-content/uploads/2026/01/gordons-logo-svg-vector.svg",
+   "kind": "brands",
+   "slug": "gordons-london-dry-gin",
+   "path": "/media/collections/brands-gordons-london-dry-gin.webp"
+  },
+  "brands-hennessy-cognac": {
+   "url": "https://naijaliquor.com/wp-content/uploads/2025/09/Hennessy-Cognac.png",
+   "kind": "brands",
+   "slug": "hennessy-cognac",
+   "path": "/media/collections/brands-hennessy-cognac.webp"
+  },
+  "brands-highland-park-whisky": {
+   "url": "https://naijaliquor.com/wp-content/uploads/2025/09/Highland-Park-Whisky.png",
+   "kind": "brands",
+   "slug": "highland-park-whisky",
+   "path": "/media/collections/brands-highland-park-whisky.webp"
+  },
+  "brands-jack-daniels": {
+   "url": "https://naijaliquor.com/wp-content/uploads/2025/09/Jack-Daniels.png",
+   "kind": "brands",
+   "slug": "jack-daniels",
+   "path": "/media/collections/brands-jack-daniels.webp"
+  },
+  "brands-jameson-irish-whiskey": {
+   "url": "https://naijaliquor.com/wp-content/uploads/2025/09/Jameson-Irish-Whiskey.png",
+   "kind": "brands",
+   "slug": "jameson-irish-whiskey",
+   "path": "/media/collections/brands-jameson-irish-whiskey.webp"
+  },
+  "brands-macallan": {
+   "url": "https://naijaliquor.com/wp-content/uploads/2026/01/Macallan-Symbol-scaled.png",
+   "kind": "brands",
+   "slug": "macallan",
+   "path": "/media/collections/brands-macallan.webp"
+  },
+  "brands-martell-cognac": {
+   "url": "https://naijaliquor.com/wp-content/uploads/2025/09/Martell-Cognac.png",
+   "kind": "brands",
+   "slug": "martell-cognac",
+   "path": "/media/collections/brands-martell-cognac.webp"
+  },
+  "brands-mazzetti-daltavilla": {
+   "url": "https://naijaliquor.com/wp-content/uploads/2026/07/mazzetti_logo.svg",
+   "kind": "brands",
+   "slug": "mazzetti-daltavilla",
+   "path": "/media/collections/brands-mazzetti-daltavilla.webp"
+  },
+  "brands-mouton": {
+   "url": "https://naijaliquor.com/wp-content/uploads/2025/10/png-clipart-mouton-cadet-logo-brand-product-bordeaux-wine-mouton-text-logo.png",
+   "kind": "brands",
+   "slug": "mouton",
+   "path": "/media/collections/brands-mouton.webp"
+  },
+  "brands-nederburg": {
+   "url": "https://naijaliquor.com/wp-content/uploads/2026/03/nederburg-logo.png",
+   "kind": "brands",
+   "slug": "nederburg",
+   "path": "/media/collections/brands-nederburg.webp"
+  },
+  "brands-neft": {
+   "url": "https://naijaliquor.com/wp-content/uploads/2026/06/NEFT-logo-black_400x_2x_714dfe66-4886-4ddb-b324-24b47ee09d50.avif",
+   "kind": "brands",
+   "slug": "neft",
+   "path": "/media/collections/brands-neft.webp"
+  },
+  "brands-olmeca-tequila": {
+   "url": "https://naijaliquor.com/wp-content/uploads/2026/07/olmeca-logo-yellow.webp",
+   "kind": "brands",
+   "slug": "olmeca-tequila",
+   "path": "/media/collections/brands-olmeca-tequila.webp"
+  },
+  "brands-orijin": {
+   "url": "https://naijaliquor.com/wp-content/uploads/2025/09/Orijin.png",
+   "kind": "brands",
+   "slug": "orijin",
+   "path": "/media/collections/brands-orijin.webp"
+  },
+  "brands-patron": {
+   "url": "https://naijaliquor.com/wp-content/uploads/2025/10/Patron-Tequila.png",
+   "kind": "brands",
+   "slug": "patron",
+   "path": "/media/collections/brands-patron.webp"
+  },
+  "brands-sierra-tequila": {
+   "url": "https://naijaliquor.com/wp-content/uploads/2025/09/Sierra-Tequila-1.png",
+   "kind": "brands",
+   "slug": "sierra-tequila",
+   "path": "/media/collections/brands-sierra-tequila.webp"
+  },
+  "brands-singleton": {
+   "url": "https://naijaliquor.com/wp-content/uploads/2026/06/The-Singleton-Logo.png",
+   "kind": "brands",
+   "slug": "singleton",
+   "path": "/media/collections/brands-singleton.webp"
+  },
+  "brands-the-teeling-whiskey": {
+   "url": "https://naijaliquor.com/wp-content/uploads/2026/05/The-Teeling-Whiskey.png",
+   "kind": "brands",
+   "slug": "the-teeling-whiskey",
+   "path": "/media/collections/brands-the-teeling-whiskey.webp"
+  },
+  "brands-veuve-du-vernay": {
+   "url": "https://naijaliquor.com/wp-content/uploads/2025/09/Veuve-Du-Vernay.png",
+   "kind": "brands",
+   "slug": "veuve-du-vernay",
+   "path": "/media/collections/brands-veuve-du-vernay.webp"
+  },
+  "categories-alcoholic-bitters": {
+   "url": "https://naijaliquor.com/wp-content/uploads/2024/06/Hero-image-1024x686-1-e1718664714392.jpg",
+   "kind": "categories",
+   "slug": "alcoholic-bitters",
+   "path": "/media/collections/categories-alcoholic-bitters.webp"
+  },
+  "categories-aperitifs": {
+   "url": "https://naijaliquor.com/wp-content/uploads/2024/11/aperitif-with-food.jpeg",
+   "kind": "categories",
+   "slug": "aperitifs",
+   "path": "/media/collections/categories-aperitifs.webp"
+  },
+  "categories-beers": {
+   "url": "https://naijaliquor.com/wp-content/uploads/2025/08/beers.png",
+   "kind": "categories",
+   "slug": "beers",
+   "path": "/media/collections/categories-beers.webp"
+  },
+  "categories-champagnes": {
+   "url": "https://naijaliquor.com/wp-content/uploads/2023/03/champain.jpg",
+   "kind": "categories",
+   "slug": "champagnes",
+   "path": "/media/collections/categories-champagnes.webp"
+  },
+  "categories-cognacs-and-brandy": {
+   "url": "https://naijaliquor.com/wp-content/uploads/2023/03/cog.jpg",
+   "kind": "categories",
+   "slug": "cognacs-and-brandy",
+   "path": "/media/collections/categories-cognacs-and-brandy.webp"
+  },
+  "categories-cream-liqueur": {
+   "url": "https://naijaliquor.com/wp-content/uploads/2023/03/Cream-Liqueur.jpg",
+   "kind": "categories",
+   "slug": "cream-liqueur",
+   "path": "/media/collections/categories-cream-liqueur.webp"
+  },
+  "categories-energy-drinks": {
+   "url": "https://naijaliquor.com/wp-content/uploads/2025/08/energy-drinks.png",
+   "kind": "categories",
+   "slug": "energy-drinks",
+   "path": "/media/collections/categories-energy-drinks.webp"
+  },
+  "categories-extras": {
+   "url": "https://naijaliquor.com/wp-content/uploads/2025/08/extras.png",
+   "kind": "categories",
+   "slug": "extras",
+   "path": "/media/collections/categories-extras.webp"
+  },
+  "categories-fruit-juices-yoghurts": {
+   "url": "https://naijaliquor.com/wp-content/uploads/2025/08/fruit-juices.png",
+   "kind": "categories",
+   "slug": "fruit-juices-yoghurts",
+   "path": "/media/collections/categories-fruit-juices-yoghurts.webp"
+  },
+  "categories-gin": {
+   "url": "https://naijaliquor.com/wp-content/uploads/2023/03/gin.jpg",
+   "kind": "categories",
+   "slug": "gin",
+   "path": "/media/collections/categories-gin.webp"
+  },
+  "categories-non-alcoholic-wines": {
+   "url": "https://naijaliquor.com/wp-content/uploads/2026/09/non-alcoholic-wines.jpg",
+   "kind": "categories",
+   "slug": "non-alcoholic-wines",
+   "path": "/media/collections/categories-non-alcoholic-wines.webp"
+  },
+  "categories-promo-deals": {
+   "url": "https://naijaliquor.com/wp-content/uploads/2025/08/promo-deals.png",
+   "kind": "categories",
+   "slug": "promo-deals",
+   "path": "/media/collections/categories-promo-deals.webp"
+  },
+  "categories-red-wines": {
+   "url": "https://naijaliquor.com/wp-content/uploads/2025/02/Drevnii-Monah-Pastoral-Sweet-Red-Wine.png",
+   "kind": "categories",
+   "slug": "red-wines",
+   "path": "/media/collections/categories-red-wines.webp"
+  },
+  "categories-rose-wines": {
+   "url": "https://naijaliquor.com/wp-content/uploads/2025/09/1674826292_vdvicerosethermo0001.jpg",
+   "kind": "categories",
+   "slug": "rose-wines",
+   "path": "/media/collections/categories-rose-wines.webp"
+  },
+  "categories-rums": {
+   "url": "https://naijaliquor.com/wp-content/uploads/2025/06/Rum.png",
+   "kind": "categories",
+   "slug": "rums",
+   "path": "/media/collections/categories-rums.webp"
+  },
+  "categories-soft-drinks-sodas": {
+   "url": "https://naijaliquor.com/wp-content/uploads/2025/08/soft-drinks_20250813_162932_0000.png",
+   "kind": "categories",
+   "slug": "soft-drinks-sodas",
+   "path": "/media/collections/categories-soft-drinks-sodas.webp"
+  },
+  "categories-sparkling-wines": {
+   "url": "https://naijaliquor.com/wp-content/uploads/2024/11/Aznauri-Rose-Sparkling-Wine.png",
+   "kind": "categories",
+   "slug": "sparkling-wines",
+   "path": "/media/collections/categories-sparkling-wines.webp"
+  },
+  "categories-syrups-and-mixers": {
+   "url": "https://naijaliquor.com/wp-content/uploads/2025/08/Syrups-and-Mixers_20250813_162913_0000.png",
+   "kind": "categories",
+   "slug": "syrups-and-mixers",
+   "path": "/media/collections/categories-syrups-and-mixers.webp"
+  },
+  "categories-tequilas": {
+   "url": "https://naijaliquor.com/wp-content/uploads/2025/06/TEQUILAS.png",
+   "kind": "categories",
+   "slug": "tequilas",
+   "path": "/media/collections/categories-tequilas.webp"
+  },
+  "categories-vapes-cigars": {
+   "url": "https://naijaliquor.com/wp-content/uploads/2025/06/cigars.png",
+   "kind": "categories",
+   "slug": "vapes-cigars",
+   "path": "/media/collections/categories-vapes-cigars.webp"
+  },
+  "categories-vodkas": {
+   "url": "https://naijaliquor.com/wp-content/uploads/2025/08/vodkas.png",
+   "kind": "categories",
+   "slug": "vodkas",
+   "path": "/media/collections/categories-vodkas.webp"
+  },
+  "categories-water": {
+   "url": "https://naijaliquor.com/wp-content/uploads/2026/06/Aquafina-Table-Water.png",
+   "kind": "categories",
+   "slug": "water",
+   "path": "/media/collections/categories-water.webp"
+  },
+  "categories-whiskies": {
+   "url": "https://naijaliquor.com/wp-content/uploads/2023/03/whisky-cat.jpg",
+   "kind": "categories",
+   "slug": "whiskies",
+   "path": "/media/collections/categories-whiskies.webp"
+  },
+  "categories-white-wine": {
+   "url": "https://naijaliquor.com/wp-content/uploads/2024/09/Four-Cousins-Natural-Sweet-White-Wine-1.png",
+   "kind": "categories",
+   "slug": "white-wine",
+   "path": "/media/collections/categories-white-wine.webp"
+  },
+  "categories-wines": {
+   "url": "https://naijaliquor.com/wp-content/uploads/2023/03/wine.jpg",
+   "kind": "categories",
+   "slug": "wines",
+   "path": "/media/collections/categories-wines.webp"
+  }
+ }
+}

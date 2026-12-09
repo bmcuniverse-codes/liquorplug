@@ -18,8 +18,8 @@ export function same(a, b) {
 export function fail(status, message) {
   throw Object.assign(new Error(message), { status });
 }
-export const staff = (u) => ["owner", "manager", "staff"].includes(u?.role);
-export const manager = (u) => ["owner", "manager"].includes(u?.role);
+export const staff = (u) => ["developer", "owner", "manager", "staff"].includes(u?.role);
+export const manager = (u) => ["developer", "owner", "manager"].includes(u?.role);
 export const wholesale = (u) => u?.wholesale_status === "approved";
 export async function audit(db, user, action, detail) {
   await db.query(

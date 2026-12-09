@@ -1,3 +1,5 @@
+import {installEvent,clearInstall,applyUpdate,checkUpdate,hasUpdate} from './pwa';
+import {SocialIcon} from "./social-icons";
 import React, {useState,useEffect,useRef} from 'react';
 import {Link,useLocation} from 'react-router-dom';
 import {ArrowUpRight,Download,X,CheckCircle2,Instagram,Facebook,Youtube,Linkedin} from 'lucide-react';
@@ -22,7 +24,7 @@ export function SocialLinks({placement}){
   if(settings.socialPlacement?.[placement]===false||!links.length)return null;
   return <nav className={'social-links social-'+placement} aria-label={'Social media '+placement}>
     {placement==='top'&&<span>Keep good company</span>}
-    {links.map(([key,label])=>{const Icon=socialIcons[key];return <a key={key} href={settings.socials[key]} target="_blank" rel="noopener noreferrer" aria-label={label}>{Icon?<Icon size={15}/>:<span className="social-symbol" aria-hidden="true">{key==='tiktok'?'♪':key==='x'?'𝕏':key==='threads'?'@':label.slice(0,1)}</span>}<span>{label}</span></a>;})}
+    {links.map(([key,label])=><a key={key} href={settings.socials[key]} target="_blank" rel="noopener noreferrer" aria-label={label} title={label}><SocialIcon name={key}/></a>)}
   </nav>;
 }
 
@@ -59,7 +61,7 @@ export function Carousel({page='home',compact=false}){
   const s=slides[index%slides.length];
   const artwork=s.layout==='artwork'&&s.image;
   const content=(slide,exiting=false)=>slide.layout==='artwork'&&slide.image?<><picture><source media="(max-width:600px)" srcSet={slide.mobileImage||slide.image}/><img src={slide.image} alt={exiting?'':slide.title} onError={fallback} fetchPriority={page==='home'?'high':'auto'}/></picture>{!exiting&&<StoreLink className="button carousel-artwork-cta" href={slide.href}>{slide.button||'Shop now'}<ArrowUpRight size={15}/></StoreLink>}</>:<div className="carousel-editorial" style={slide.image?{backgroundImage:`linear-gradient(90deg,rgba(20,0,0,.88),rgba(20,0,0,.35)),url(${JSON.stringify(slide.image)})`}:undefined}>
-    {!slide.image&&<img className="carousel-bottle" src="/media/catalogue/hennessy-vs.png" alt=""/>}
+    {!slide.image&&<img className="carousel-bottle" src="/media/cutouts/hennessy-vs-75cl.webp" alt=""/>}
     <div><p className="eyebrow">THE LIQUOR PLUG COLLECTION</p><h1>{slide.title}</h1><p>{slide.subtitle}</p><StoreLink className="button cream" href={slide.href}>{slide.button||'Shop now'}<ArrowUpRight size={17}/></StoreLink></div></div>;
   return <section className={'lp-carousel '+(artwork?'is-artwork':'is-editorial')+(compact?' compact':'')} aria-label="Featured collections" aria-roledescription="carousel" onMouseEnter={()=>setHover(true)} onMouseLeave={()=>setHover(false)} onFocusCapture={()=>setHover(true)} onBlurCapture={e=>{if(!e.currentTarget.contains(e.relatedTarget))setHover(false);}} onTouchStart={e=>touch.current=e.touches[0].clientX} onTouchEnd={e=>{if(touch.current!==null){const delta=e.changedTouches[0].clientX-touch.current;if(Math.abs(delta)>50)go(delta>0?1:-1);}touch.current=null;}}>
     <div className="carousel-stage">
@@ -89,7 +91,7 @@ export function Advertising({section}){
 }
 export function FooterFeatures(){
   const {settings}=useStore();const loc=useLocation();
-  if(/^\/(admin|checkout|cart|account|track)(\/|$)/.test(loc.pathname))return null;
+  if(/^\/(admin|developer|checkout|cart|account|track)(\/|$)/.test(loc.pathname))return null;
   return <div className="footer-features container">
     {settings.whyBuyEnabled!==false&&<section className="section why-buy"><p className="eyebrow">THE LIQUOR PLUG WAY</p><h2>{settings.whyBuyTitle}</h2><div className="why-buy-grid">{(settings.whyBuyCards||[]).map((card,i)=><article key={i}><CheckCircle2 size={25}/><h3>{card.title}</h3><p>{card.text}</p></article>)}</div></section>}
     <section className="footer-promotions" aria-label="More to discover">{Object.entries(settings.footerBanners||{}).filter(([,b])=>b.visible).map(([key,b])=><article key={key} className={'footer-promo footer-promo-'+key}>
@@ -99,12 +101,15 @@ export function FooterFeatures(){
 }
 
 export function InstallApp(){
-  const [prompt,setPrompt]=useState(null),[instructions,setInstructions]=useState(false),[installed,setInstalled]=useState(()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone),[dismissed,setDismissed]=useState(false);
+  const [prompt,setPrompt]=useState(installEvent),[instructions,setInstructions]=useState(false),[installed,setInstalled]=useState(()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone),[dismissed,setDismissed]=useState(false);
   const loc=useLocation();
-  useEffect(()=>{const handler=e=>{e.preventDefault();setPrompt(e);};const done=()=>{setInstalled(true);setPrompt(null);};window.addEventListener('beforeinstallprompt',handler);window.addEventListener('appinstalled',done);return()=>{window.removeEventListener('beforeinstallprompt',handler);window.removeEventListener('appinstalled',done);};},[]);
-  if(installed||dismissed||loc.pathname.startsWith('/admin'))return null;
+  const [updated,setUpdated]=useState(hasUpdate);
+  useEffect(()=>{const handler=()=>setPrompt(installEvent),update=()=>setUpdated(true),done=()=>{setInstalled(true);clearInstall();setPrompt(null)};window.addEventListener('lp:install-ready',handler);window.addEventListener('lp:update',update);window.addEventListener('appinstalled',done);handler();return()=>{window.removeEventListener('lp:install-ready',handler);window.removeEventListener('lp:update',update);window.removeEventListener('appinstalled',done)}},[]);
+  if(/^\/(admin|developer)(?:\/|$)/.test(loc.pathname))return null;
+  if(installed||updated)return <aside className="install-strip container"><Download/><div><strong>{updated?'A store update is ready.':'Liquor Plug is installed.'}</strong><p>Refresh when you have finished entering any form.</p></div><button className="button" onClick={async()=>{await checkUpdate();applyUpdate()}}>{updated?'Apply update':'Refresh store'}</button></aside>;
+  if(dismissed)return null;
   const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
-  async function install(){if(prompt){await prompt.prompt();const result=await prompt.userChoice;if(result.outcome==='accepted')setInstalled(true);setPrompt(null);}else setInstructions(true);}
+  async function install(){if(prompt){await prompt.prompt();const result=await prompt.userChoice;if(result.outcome==='accepted')setInstalled(true);clearInstall();setPrompt(null);}else setInstructions(true);}
   return <><aside className="install-strip container"><Download size={24}/><div><strong>Liquor Plug, one tap away.</strong><p>Add our store to your home screen for an app-like shopping experience.</p></div><button className="button" onClick={install}>{prompt?'Install app':'Add to home screen'}</button><button className="icon" aria-label="Dismiss install suggestion" onClick={()=>setDismissed(true)}><X size={18}/></button></aside>
     {instructions&&<div className="modal-backdrop" onClick={()=>setInstructions(false)}><section className="modal install-instructions" role="dialog" aria-modal="true" aria-labelledby="install-title" onClick={e=>e.stopPropagation()}><button className="icon" aria-label="Close installation instructions" onClick={()=>setInstructions(false)} autoFocus><X/></button><h2 id="install-title">Install Liquor Plug</h2>{ios?<p>Open this website in Safari. Tap Share, then “Add to Home Screen”, and tap Add.</p>:<p>Open your browser menu and choose “Install Liquor Plug”, “Install app” or “Add to Home screen”. On desktop Chrome or Edge, you can also use the install icon in the address bar.</p>}<p className="help">Installation needs HTTPS and a supported browser. If the option is missing, you can bookmark the store instead. Shopping and checkout need an internet connection.</p><button className="button" onClick={()=>setInstructions(false)}>Got it</button></section></div>}
   </>;

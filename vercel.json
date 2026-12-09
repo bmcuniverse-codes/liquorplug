@@ -3,11 +3,18 @@
   "outputDirectory": "dist",
   "functions": {
     "api/index.mjs": {
-      "includeFiles": "{data/catalogue.json,server/schema.sql,server/postgres-security.sql,dist/index.html}",
+      "includeFiles": "{data/catalogue.json,data/store-media.json,public/media/identity/crest.webp,server/schema.sql,server/postgres-security.sql,dist/index.html}",
       "maxDuration": 60
     }
   },
   "routes": [
+    {
+      "src": "/service-worker[.]js",
+      "headers": {
+        "Cache-Control": "no-cache, max-age=0, must-revalidate"
+      },
+      "continue": true
+    },
     {
       "src": "/api/(.*)",
       "dest": "/api?api_path=/api/$1"

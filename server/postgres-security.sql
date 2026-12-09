@@ -4,7 +4,7 @@
 DO $$
 DECLARE t text;
 BEGIN
-  FOREACH t IN ARRAY ARRAY['migrations','users','sessions','password_resets','rate_buckets','products','taxonomy','content','content_versions','zones','coupons','orders','order_items','order_events','payments','refunds','stock_movements','audit_log','notifications','email_outbox']
+  FOREACH t IN ARRAY ARRAY['migrations','users','sessions','password_resets','rate_buckets','products','taxonomy','content','content_versions','zones','coupons','orders','order_items','order_events','payments','refunds','stock_movements','audit_log','notifications','email_outbox','private_settings','order_claims']
   LOOP
     EXECUTE format('ALTER TABLE public.%I ENABLE ROW LEVEL SECURITY',t);
     EXECUTE format('REVOKE ALL ON public.%I FROM PUBLIC',t);
