@@ -3,6 +3,7 @@
 ## Existing Vercel + Supabase store
 
 1. Back up the existing database. Replace your project source with this ZIP's files; keep your existing Vercel environment variables and your private local `.env`.
+
 2. Use Node 24. In Vercel, choose **Other**. The included `vercel.json` uses `npm ci --include=dev`, `npm run build` and `dist`.
 3. Check `NODE_ENV=production`, `PUBLIC_URL=https://your-actual-store-domain` (the exact domain you open, including `www` if used), `DATABASE_URL`, `DATABASE_SSL=true`, and `DATABASE_CA_CERT` in Vercel. A Supabase project URL is not a database connection string.
 4. In Supabase, open **Database → Settings → SSL configuration** and download the server root certificate. Supabase dashboard labels can vary. Copy the entire PEM file, including `-----BEGIN CERTIFICATE-----` and `-----END CERTIFICATE-----`, into `DATABASE_CA_CERT`. In Vercel paste the multiline value directly, without surrounding quotes. In a local `.env`, surround the complete multiline certificate with double quotes. Certificate verification stays enabled.

@@ -2504,6 +2504,7 @@ function Notifications() {
   );
 }
 
+
 function SystemStatus(){
  const {data,error,reload}=useData('/admin/system'); const {user}=useStore(); if(user.role!=='developer')return <section className='admin-card'><h1>System status</h1><p role='status'>{error?'🔴 Unavailable':data?'🟢 Running':'Checking…'}</p><button onClick={reload}>Refresh</button></section>;
  return <><PageHeader title="Store configuration" subtitle="Private checks for the database and connected services."><button className="button outline" onClick={reload}>Refresh checks</button></PageHeader><ErrorBox>{error}</ErrorBox>{data&&<section className="admin-card"><h2>Services</h2><dl className="system-status">{Object.entries(data).filter(([key])=>key!=='recentErrors').map(([key,value])=><React.Fragment key={key}><dt>{key.replace(/([A-Z])/g,' $1')}</dt><dd>{typeof value==='boolean'?(value?'Ready':'Not configured'):String(value)}</dd></React.Fragment>)}</dl><p className="help">Configured means environment values are present. Run a real payment, email and upload test to verify each provider.</p><h3>Recent errors on this server instance</h3>{data.recentErrors?.length?<Table rows={data.recentErrors} columns={[{label:'Reference',key:'id'},{label:'Code',key:'code'},{label:'Path',key:'path'},{label:'When',key:'time'}]}/>:<p>No recent errors on this instance.</p>}</section>}</>;
