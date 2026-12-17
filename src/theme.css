@@ -673,7 +673,7 @@ small {
   position: relative;
   aspect-ratio: 1/1.05;
   padding: 24px;
-  background: #f6f3ed;
+  background: #fff;
   overflow: hidden;
 }
 .product-image img {
@@ -988,7 +988,7 @@ small {
   gap: 65px;
 }
 .detail-image {
-  background: #f0ebe3;
+  background: #fff;
   height: 500px;
   width: 100%;
   padding: 35px;
@@ -1004,7 +1004,7 @@ small {
   border: 1px solid var(--border);
   height: 65px;
   width: 60px;
-  background: #f6f3ec;
+  background: #fff;
 }
 .gallery-thumbs img {
   height: 100%;
@@ -1114,7 +1114,7 @@ small {
   width: 85px;
   height: 110px;
   object-fit: contain;
-  background: #f0ebe3;
+  background: #fff;
   padding: 10px;
 }
 .cart-item h3 {
