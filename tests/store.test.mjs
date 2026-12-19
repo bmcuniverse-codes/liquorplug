@@ -184,6 +184,30 @@ test("server quote ignores submitted prices and totals", async () => {
   assert.equal(r.status, 200, JSON.stringify(r.body));
   assert.equal(r.body.total, 2200000);
 });
+test("quote shows the item total before a delivery area is selected", async () => {
+  const p = await product(),
+    z = await zone();
+  const r = await post(
+    guest,
+    "/orders/quote",
+    csrfGuest,
+    body(p, "", { zoneId: "" }),
+  );
+  assert.equal(r.status, 200, JSON.stringify(r.body));
+  assert.equal(r.body.subtotal, 1000000);
+  assert.equal(r.body.delivery, 0);
+  assert.equal(r.body.total, 1000000);
+  assert.equal(
+    (await post(guest, "/orders", csrfGuest, body(p, "", { zoneId: "" })))
+      .status,
+    400,
+  );
+  assert.equal(
+    (await post(guest, "/orders", csrfGuest, body(p, z, { address: "" })))
+      .status,
+    400,
+  );
+});
 test("unserviceable delivery areas cannot accept orders", async () => {
   const p = await product(),
     z = await zone({ enabled: 0 });
@@ -239,6 +263,61 @@ test("WhatsApp checkout persists order and reserves stock before returning messa
       ])
     ).n > 0,
   );
+});
+test("orders can be placed without email or phone", async () => {
+  const p = await product(),
+    z = await zone();
+  const r = await post(
+    guest,
+    "/orders",
+    csrfGuest,
+    body(p, z, { email: "", phone: "" }),
+  );
+  assert.equal(r.status, 201, JSON.stringify(r.body));
+  const o = await db.one("SELECT email,phone FROM orders WHERE ref=?", [
+    r.body.ref,
+  ]);
+  assert.equal(o.email, "");
+  assert.equal(o.phone, "");
+  assert.equal(
+    (
+      await db.one(
+        "SELECT COUNT(*) AS n FROM email_outbox WHERE recipient=''",
+      )
+    ).n,
+    0,
+  );
+});
+test("store pickup does not require a delivery address", async () => {
+  const p = await product();
+  const original = await db.one(
+    "SELECT data FROM content WHERE id='published'",
+  );
+  const settings = JSON.parse(original.data);
+  settings.pickupEnabled = true;
+  settings.address = "10 Store Street";
+  await db.query("UPDATE content SET data=? WHERE id='published'", [
+    JSON.stringify(settings),
+  ]);
+  try {
+    const r = await post(
+      guest,
+      "/orders",
+      csrfGuest,
+      body(p, "pickup", { address: "", email: "", phone: "" }),
+    );
+    assert.equal(r.status, 201, JSON.stringify(r.body));
+    const o = await db.one("SELECT address,zone,delivery FROM orders WHERE ref=?", [
+      r.body.ref,
+    ]);
+    assert.equal(o.address, "");
+    assert.equal(o.zone, "Store pickup · 10 Store Street");
+    assert.equal(o.delivery, 0);
+  } finally {
+    await db.query("UPDATE content SET data=? WHERE id='published'", [
+      original.data,
+    ]);
+  }
 });
 test("concurrent checkouts cannot oversell stock", async () => {
   const p = await product({ stock: 1 }),

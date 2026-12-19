@@ -1007,8 +1007,9 @@ function Checkout() {
       coupon: "",
       ageConfirmed: false,
       pricing: "retail",
-      channel: paymentsConfigured?"paystack":"whatsapp",
+      channel: paymentsConfigured && user?.email ? "paystack" : "whatsapp",
     }),
+    [fulfillment, setFulfillment] = useState("delivery"),
     [lga, setLga] = useState(""),
     [quote, setQuote] = useState(null),
     [error, setError] = useState(""),
@@ -1024,19 +1025,24 @@ function Checkout() {
   const field=(k,v)=>setForm(prev=>({...prev,[k]:v}));
   const quoteKey=JSON.stringify({zoneId:form.zoneId,pricing:form.pricing,coupon:form.coupon,items:cart.map(({id,qty})=>({id,qty}))});
   const currentQuote=quote?.key===quoteKey?quote:null;
-  useEffect(()=>{let alive=true;setQuoteError('');if(!form.zoneId||!cart.length)return;
+  useEffect(()=>{let alive=true;setQuoteError('');if(!cart.length)return;
     const timer=setTimeout(()=>api('/orders/quote',{method:'POST',body:JSON.parse(quoteKey)}).then(r=>{if(alive)setQuote({...r,key:quoteKey})}).catch(e=>{if(alive)setQuoteError(e.message)}),150);
     return()=>{alive=false;clearTimeout(timer)};
   },[quoteKey]);
+  const canPlaceOrder=!!currentQuote&&!busy&&(
+    fulfillment==="pickup"&&settings.pickupEnabled||
+    fulfillment==="delivery"&&!!form.zoneId&&form.zoneId!=="pickup"&&!!form.address.trim()
+  );
   const place=async(e)=>{
-    e.preventDefault();if(lock.current||!currentQuote)return;lock.current=true;setBusy(true);setError('');
+    e.preventDefault();if(lock.current||!canPlaceOrder)return;lock.current=true;setBusy(true);setError('');
     const tab=form.channel==='paystack'&&currentQuote.total>0?window.open('about:blank','_blank'):null;
     if(tab)tab.opener=null;
     let order;
     try{
       if(!user&&signup){await api('/auth/register',{method:'POST',body:{name:form.name,email:form.email,password}});const auth=await api('/auth/login',{method:'POST',body:{email:form.email,password}});setCsrf(auth.csrf);await refresh();setPassword('');}
-      order=await api('/orders',{method:'POST',body:{...body(),expectedTotal:currentQuote.total}});
+      order=await api('/orders',{method:'POST',body:{...body(),address:fulfillment==="delivery"?form.address:"",expectedTotal:currentQuote.total}});
       localStorage.setItem('lp_order_'+order.ref,order.token);sessionStorage.setItem('lp_last_order',order.ref);
+      if(!form.email.trim()&&!form.phone.trim())window.alert(`No email address or phone number was provided. Save your tracking number: ${order.ref}. You will need it to check your order.`);
       if(!order.total){tab?.close();navigate('/track?ref='+order.ref)}else if(form.channel==='paystack'){
         const payment=await api('/orders/'+order.ref+'/pay',{method:'POST',orderToken:order.token});
         if(tab&&!tab.closed){tab.location.replace(payment.url);navigate('/track?ref='+order.ref);}
@@ -1076,9 +1082,12 @@ function Checkout() {
                   label="Email address"
                   type="email"
                   value={form.email}
-                  required
+                  required={signup}
                   autoComplete="email"
-                  onChange={(e) => field("email", e.target.value)}
+                  onChange={(e) => {
+                    field("email", e.target.value);
+                    if (!e.target.value && form.channel === "paystack") field("channel", "whatsapp");
+                  }}
                 />
               </div>
               {!user&&<><label className="check"><input type="checkbox" checked={signup} onChange={e=>{setSignup(e.target.checked);setPassword('')}}/>Create an account to track my orders (optional)</label>{signup&&<Field label="Choose a password (12+ characters)" type="password" minLength={12} required value={password} autoComplete="new-password" onChange={e=>setPassword(e.target.value)}/>}</>}
@@ -1086,76 +1095,96 @@ function Checkout() {
                 label="Phone number"
                 type="tel"
                 value={form.phone}
-                required
                 autoComplete="tel"
                 onChange={(e) => field("phone", e.target.value)}
               />
-              <Field label="Delivery LGA">
-                <select
-                  required={!settings.pickupEnabled}
-                  value={lga}
-                  onChange={(e) => {
-                    setLga(e.target.value);
-                    field(
-                      "zoneId",
-                      e.target.value === "pickup" ? "pickup" : "",
-                    );
+              <h2>Choose how to receive your order</h2>
+              <div className="fulfillment-options" role="group" aria-label="Fulfillment method">
+                <button
+                  type="button"
+                  className={"button " + (fulfillment === "delivery" ? "" : "outline")}
+                  aria-pressed={fulfillment === "delivery"}
+                  onClick={() => {
+                    setFulfillment("delivery");
+                    setLga("");
+                    field("zoneId", "");
                   }}
                 >
-                  <option value="">Choose your location</option>
-                  {[...new Set(zones.map((z) => z.lga))].map((x) => (
-                    <option key={x}>{x}</option>
-                  ))}
-                  {settings.pickupEnabled && (
-                    <option value="pickup">Collect from store</option>
-                  )}
-                </select>
-              </Field>
-              {lga && lga !== "pickup" && (
-                <Field label="Delivery area">
-                  <select
-                    required
-                    value={form.zoneId}
-                    onChange={(e) => field("zoneId", e.target.value)}
+                  <Truck size={17} /> Delivery
+                </button>
+                {settings.pickupEnabled && (
+                  <button
+                    type="button"
+                    className={"button " + (fulfillment === "pickup" ? "" : "outline")}
+                    aria-pressed={fulfillment === "pickup"}
+                    onClick={() => {
+                      setFulfillment("pickup");
+                      setLga("");
+                      field("zoneId", "pickup");
+                    }}
                   >
-                    <option value="">Select an available area</option>
-                    {zones
-                      .filter((z) => z.lga === lga && z.enabled)
-                      .map((z) => (
-                        <option value={z.id} key={z.id}>
-                          {z.neighbourhood || z.lga} · {money(z.fee)}
-                        </option>
+                    <Package size={17} /> Store pickup
+                  </button>
+                )}
+              </div>
+              {fulfillment === "delivery" ? (
+                <>
+                  <Field label="Delivery LGA">
+                    <select
+                      required
+                      value={lga}
+                      onChange={(e) => {
+                        setLga(e.target.value);
+                        field("zoneId", "");
+                      }}
+                    >
+                      <option value="">Choose your location</option>
+                      {[...new Set(zones.map((z) => z.lga))].map((x) => (
+                        <option key={x}>{x}</option>
                       ))}
-                  </select>
-                  {!zones.some((z) => z.lga === lga && z.enabled) && (
-                    <span className="error">
-                      This area is not yet available. Contact us on WhatsApp.
-                    </span>
+                    </select>
+                  </Field>
+                  {lga && (
+                    <Field label="Delivery area">
+                      <select
+                        required
+                        value={form.zoneId}
+                        onChange={(e) => field("zoneId", e.target.value)}
+                      >
+                        <option value="">Select an available area</option>
+                        {zones
+                          .filter((z) => z.lga === lga && z.enabled)
+                          .map((z) => (
+                            <option value={z.id} key={z.id}>
+                              {z.neighbourhood || z.lga} · {money(z.fee)}
+                            </option>
+                          ))}
+                      </select>
+                      {!zones.some((z) => z.lga === lga && z.enabled) && (
+                        <span className="error">
+                          This area is not yet available. Contact us on WhatsApp.
+                        </span>
+                      )}
+                    </Field>
                   )}
-                </Field>
-              )}
-              {lga === "pickup" && (
-                <p>
+                  <Field label="Full address & landmark">
+                    <textarea
+                      required
+                      minLength={4}
+                      value={form.address}
+                      autoComplete="street-address"
+                      onChange={(e) => field("address", e.target.value)}
+                    />
+                  </Field>
+                </>
+              ) : (
+                <p className="pickup-instructions">
                   {settings.pickupInstructions}
                   <br />
                   {settings.address}
                 </p>
               )}
-              <Field
-                label={
-                  lga === "pickup"
-                    ? "Pickup contact details"
-                    : "Full address & landmark"
-                }
-              >
-                <textarea
-                  required
-                  value={form.address}
-                  autoComplete="street-address"
-                  onChange={(e) => field("address", e.target.value)}
-                />
-              </Field>
-              {form.zoneId && (
+              {form.zoneId && form.zoneId !== "pickup" && (
                 <p className="help">
                   {zones.find((z) => z.id === form.zoneId)?.eta}
                 </p>
@@ -1179,20 +1208,22 @@ function Checkout() {
                   </select>
                 </Field>
               )}
-              <fieldset className="coupon-box"><legend>Have a coupon code?</legend><p>Enter it here to see your discount before paying.</p><div className="coupon-entry"><input aria-label="Coupon code" placeholder="Enter code" value={offer} onChange={e=>{setOffer(e.target.value.toUpperCase());field('coupon','')}}/><button type="button" className="button" disabled={!offer.trim()||!form.zoneId} onClick={()=>field('coupon',offer.trim())}>Apply</button></div>{!form.zoneId&&<small>Select a delivery area to apply your code.</small>}{form.coupon&&currentQuote&&<p>Code applied: −{money(currentQuote.discount)}</p>}</fieldset>
+              <fieldset className="coupon-box"><legend>Have a coupon code?</legend><p>Enter it here to see your discount before paying.</p><div className="coupon-entry"><input aria-label="Coupon code" placeholder="Enter code" value={offer} onChange={e=>{setOffer(e.target.value.toUpperCase());field('coupon','')}}/><button type="button" className="button" disabled={!offer.trim()} onClick={()=>field('coupon',offer.trim())}>Apply</button></div>{form.coupon&&currentQuote&&<p>Code applied: −{money(currentQuote.discount)}</p>}</fieldset>
               <h2>How would you like to order?</h2>
               <label className="payment-option">
                 <input
                   type="radio"
                   name="channel"
                   checked={form.channel === "paystack"}
-                  disabled={!paymentsConfigured}
+                  disabled={!paymentsConfigured || !form.email}
                   onChange={() => field("channel", "paystack")}
                 />
                 <div>
                   <b>Pay securely online</b>
                   <small>
-                    {paymentsConfigured
+                    {paymentsConfigured && !form.email
+                      ? "Enter an email address for Paystack, or choose WhatsApp ordering."
+                      : paymentsConfigured
                       ? "Card, transfer and available Paystack payment options"
                       : "Online payment setup is pending"}
                   </small>
@@ -1222,10 +1253,11 @@ function Checkout() {
                 I am 18 or older and agree to the{" "}
                 <Link to="/policy/terms">store terms</Link>.
               </label>
+              {fulfillment==="delivery"&&!form.zoneId&&<p className="help">Your item total is shown below. Choose a delivery area to add its fee.</p>}
               <ErrorBox>{error}</ErrorBox>
-              <ErrorBox>{quoteError}</ErrorBox><Button disabled={busy||!currentQuote}>{busy?'Preparing your order…':form.channel==='paystack'?'Checkout with Paystack ↗':'Place WhatsApp order'}</Button>
+              <ErrorBox>{quoteError}</ErrorBox><Button disabled={!canPlaceOrder}>{busy?'Preparing your order…':form.channel==='paystack'?'Checkout with Paystack ↗':'Place WhatsApp order'}</Button>
             </div>
-            <div className="mobile-total" aria-live="polite"><span>Order total</span><b>{currentQuote?money(currentQuote.total):"Choose delivery area"}</b></div>
+            <div className="mobile-total" aria-live="polite"><span>Order total</span><b>{currentQuote?money(currentQuote.total):"Calculating…"}</b></div>
             <aside className="summary">
               <p className="eyebrow">YOUR SELECTION</p>
               {cart.map((x) => (
@@ -1235,7 +1267,7 @@ function Checkout() {
                   </span>
                 </div>
               ))}
-              <div aria-live="polite"><div className="summary-line"><span>Items</span><b>{money(currentQuote?.subtotal??cart.reduce((n,x)=>n+x.price*x.qty,0))}</b></div><div className="summary-line"><span>Delivery</span><b>{currentQuote?money(currentQuote.delivery):'Select area'}</b></div>{!!currentQuote?.discount&&<div className="summary-line"><span>Coupon discount</span><b>−{money(currentQuote.discount)}</b></div>}<div className="summary-total"><span>Total</span><b>{currentQuote?money(currentQuote.total):'Awaiting quote'}</b></div></div>
+              <div aria-live="polite"><div className="summary-line"><span>Items</span><b>{money(currentQuote?.subtotal??cart.reduce((n,x)=>n+x.price*x.qty,0))}</b></div><div className="summary-line"><span>{fulfillment==="pickup"?"Pickup":"Delivery"}</span><b>{fulfillment==="pickup"?"Free":currentQuote&&form.zoneId?money(currentQuote.delivery):"Choose area"}</b></div>{!!currentQuote?.discount&&<div className="summary-line"><span>Coupon discount</span><b>−{money(currentQuote.discount)}</b></div>}<div className="summary-total"><span>Total</span><b>{currentQuote?money(currentQuote.total):'Calculating…'}</b></div></div>
             </aside>
           </form>
         )}

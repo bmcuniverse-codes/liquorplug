@@ -517,7 +517,7 @@ export function createApp(db, { production = false } = {}) {
       const b = parse(quoteSchema, req.body);
       await expire(db);
       const s = await settings(db);
-      const c = await db.tx(() => calculate(db, b, req.user, s));
+      const c = await db.tx(() => calculate(db, b, req.user, s, true));
       res.json({
         subtotal: c.subtotal,
         discount: c.discount,

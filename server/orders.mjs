@@ -3,10 +3,10 @@ import { id, token, hash, fail, wholesale } from "./security.mjs";
 import { enqueue } from "./mail.mjs";
 export const checkoutSchema = z.object({
   name: z.string().trim().min(2).max(150),
-  email: z.email().max(254),
-  phone: z.string().regex(/^\+?[0-9 ()-]{7,25}$/),
-  address: z.string().trim().min(4).max(1000),
-  zoneId: z.string().max(80),
+  email: z.union([z.email().max(254), z.literal("")]).default(""),
+  phone: z.union([z.string().regex(/^\+?[0-9 ()-]{7,25}$/), z.literal("")]).default(""),
+  address: z.string().trim().max(1000).default(""),
+  zoneId: z.string().max(80).default(""),
   note: z.string().max(1000).default(""),
   channel: z.enum(["paystack", "whatsapp"]),
   coupon: z.string().max(60).default(""),
@@ -99,7 +99,7 @@ export async function expire(db) {
     return due.length;
   });
 }
-export async function calculate(db, b, user, settings) {
+export async function calculate(db, b, user, settings, allowUnselectedZone = false) {
   if (b.pricing === "wholesale" && !wholesale(user))
     fail(403, "An approved wholesale account is required.");
   const grouped = new Map();
@@ -145,12 +145,15 @@ export async function calculate(db, b, user, settings) {
       fee: 0,
       minimum: 0,
     };
-  } else
+  } else if (b.zoneId) {
     zone = await db.one("SELECT * FROM zones WHERE id=? AND enabled=1", [
       b.zoneId,
     ]);
-  if (!zone) fail(400, "Select an available delivery area.");
-  if (subtotal < zone.minimum)
+    if (!zone) fail(400, "Select an available delivery area.");
+  } else if (!allowUnselectedZone) {
+    fail(400, "Select an available delivery area.");
+  }
+  if (zone && subtotal < zone.minimum)
     fail(400, "The delivery-area minimum order has not been reached.");
   let discount = 0,
     coupon;
@@ -184,13 +187,19 @@ export async function calculate(db, b, user, settings) {
     items,
     subtotal,
     discount,
-    delivery: zone.fee,
-    total: subtotal - discount + zone.fee,
-    zone: [zone.lga, zone.neighbourhood].filter(Boolean).join(" · "),
+    delivery: zone?.fee || 0,
+    total: subtotal - discount + (zone?.fee || 0),
+    zone: zone ? [zone.lga, zone.neighbourhood].filter(Boolean).join(" · ") : "",
     coupon,
   };
 }
 export async function createOrder(db, b, user, settings) {
+  if (!b.zoneId)
+    fail(400, "Choose store pickup or select a delivery area.");
+  if (b.zoneId !== "pickup" && b.address.length < 4)
+    fail(400, "Enter your full delivery address and landmark.");
+  if (b.channel === "paystack" && !b.email)
+    fail(400, "Add an email address for online payment, or choose WhatsApp ordering.");
   return db.tx(async () => {
     const old = await db.one("SELECT id FROM orders WHERE idempotency_key=?", [
       hash(b.idempotencyKey),
@@ -265,7 +274,7 @@ export async function createOrder(db, b, user, settings) {
       `New ${b.channel} order ${ref}`,
       `${b.name} placed order ${ref}. View it securely in your admin dashboard.`,
     );
-    const msg = `Hello Liquor Plug! Order ${ref}\n${c.items.map(({ p, qty, unit }) => `${qty} × ${p.name} (${p.size}): NGN ${((unit * qty) / 100).toLocaleString("en-NG")}`).join("\n")}\nSubtotal: NGN ${c.subtotal / 100}\nDiscount: NGN ${c.discount / 100}\nDelivery: NGN ${c.delivery / 100}\nTotal: NGN ${c.total / 100}\nName: ${b.name}\nPhone: ${b.phone}\nArea: ${c.zone}\nAddress: ${b.address}\nNote: ${b.note}\n${c.total===0?'No payment due.':'Payment pending.'} Please confirm my order.`;
+    const msg = `Hello Liquor Plug! Order ${ref}\n${c.items.map(({ p, qty, unit }) => `${qty} × ${p.name} (${p.size}): NGN ${((unit * qty) / 100).toLocaleString("en-NG")}`).join("\n")}\nSubtotal: NGN ${c.subtotal / 100}\nDiscount: NGN ${c.discount / 100}\nDelivery: NGN ${c.delivery / 100}\nTotal: NGN ${c.total / 100}\nName: ${b.name}\nPhone: ${b.phone || "Not provided"}\nArea: ${c.zone}\nAddress: ${b.address || (b.zoneId === "pickup" ? "Store pickup" : "Not provided")}\nNote: ${b.note}\n${c.total===0?'No payment due.':'Payment pending.'} Please confirm my order.`;
     return {
       ref,
       token: secret,
